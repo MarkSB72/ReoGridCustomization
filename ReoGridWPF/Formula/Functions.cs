@@ -914,16 +914,67 @@ namespace unvell.ReoGrid.Formula
 
 			return !(bool)(value.value);
 		}
-		#endregion // NOT
+        #endregion // NOT
 
 
 
-		#endregion // Condition
+        #endregion // Condition
 
-		#region Date
+        #region Date
 
-		#endregion // Date
-	}
+        #endregion // Date
+
+        #region MyFunc
+        public static FormulaValue HEX2DEC(Cell cell, FormulaValue[] args)
+        {
+            int ret = 0;
+            if (args[0].type != FormulaValueType.Cell && args[0].type != FormulaValueType.String && args[0].type != FormulaValueType.Number)
+            {
+                throw new FormulaTypeMismatchException(cell);
+            }
+
+            if(args[0].type == FormulaValueType.Cell)
+            {
+                ret = Int32.Parse(args[0].value.ToString(), System.Globalization.NumberStyles.HexNumber);
+            }
+            else if (args[0].type == FormulaValueType.Number)
+            {
+                ret = Int32.Parse(args[0].value.ToString(), System.Globalization.NumberStyles.HexNumber);
+            }
+            else
+            {
+                ret = Int32.Parse(args[0].value.ToString(), System.Globalization.NumberStyles.HexNumber);
+            }
+
+            return ret;
+        }
+
+        public static FormulaValue DEC2HEX(Cell cell, FormulaValue[] args)
+        {
+            String ret = "";
+            if (args[0].type != FormulaValueType.Cell && args[0].type != FormulaValueType.String && args[0].type != FormulaValueType.Number)
+            {
+                throw new FormulaTypeMismatchException(cell);
+            }
+
+            if (args[0].type == FormulaValueType.Cell)
+            {
+                ret = $"{Int32.Parse(args[0].value.ToString(), System.Globalization.NumberStyles.Number):X2}";
+            }
+            else if (args[0].type == FormulaValueType.Number)
+            {
+                ret = $"{Int32.Parse(args[0].value.ToString(), System.Globalization.NumberStyles.Number):X2}";
+            }
+            else
+            {
+                ret = $"{Int32.Parse(args[0].value.ToString(), System.Globalization.NumberStyles.Number):X2}";
+            }
+
+            return ret;
+        }
+
+        #endregion
+    }
 }
 
 #endif // FORMULA

@@ -565,7 +565,15 @@ namespace unvell.ReoGrid.Formula
 				case BuiltinFunctionNames.ROUND_RU:
 					return ExcelFunctions.Round(cell, GetFunctionArgs(cell, funNode.Children, 1, 2));
 
-				case BuiltinFunctionNames.CEILING_EN:
+                case BuiltinFunctionNames.HEX2DEC_EN:
+                    return ExcelFunctions.HEX2DEC(cell, GetFunctionArgs(cell, funNode.Children, 1));
+
+                case BuiltinFunctionNames.DEC2HEX_EN:
+                    return ExcelFunctions.DEC2HEX(cell, GetFunctionArgs(cell, funNode.Children, 1));
+
+
+
+                case BuiltinFunctionNames.CEILING_EN:
 				case BuiltinFunctionNames.CEILING_RU:
 					return ExcelFunctions.Ceiling(cell, GetFunctionArgs(cell, funNode.Children, 1, 2));
 
@@ -663,13 +671,14 @@ namespace unvell.ReoGrid.Formula
 					}
 
 					return (FormulaValue)((double)args[0].value % (double)args[1].value);
-					#endregion // MOD
+                #endregion // MOD
 
-				#endregion // Math
+                
+                #endregion // Math
 
-				#region Datetime
+                #region Datetime
 
-				case BuiltinFunctionNames.NOW_EN:
+                case BuiltinFunctionNames.NOW_EN:
 				case BuiltinFunctionNames.NOW_RU:
 					#region NOW
 					if (cell.DataFormat == DataFormat.CellDataFormatFlag.General)

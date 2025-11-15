@@ -20,7 +20,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;WPF FORMULA LANG_JP</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;WPF FORMULA LANG_JP DEBUG</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
@@ -34,6 +34,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Antlr4.Runtime.Standard, Version=4.13.1.0, Culture=neutral, PublicKeyToken=e78b2c5abd1fcb3f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr4.Runtime.Standard.4.13.1\lib\net45\Antlr4.Runtime.Standard.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
@@ -64,7 +67,18 @@
     <Compile Include="EventArgs.cs" />
     <Compile Include="Exceptions.cs" />
     <Compile Include="ExtendTrigger.cs" />
+    <Compile Include="Formula\Evaluator.cs" />
+    <Compile Include="Formula\FormulaExtension.cs" />
+    <Compile Include="Formula\FunctionNames.cs" />
+    <Compile Include="Formula\Functions.cs" />
+    <Compile Include="Formula\Parser.cs" />
+    <Compile Include="Formula\Refactor.cs" />
     <Compile Include="GenericExtends.cs" />
+    <Compile Include="MyFormula\EvalVisitor.cs" />
+    <Compile Include="MyFormula\excelBaseVisitor.cs" />
+    <Compile Include="MyFormula\excelLexer.cs" />
+    <Compile Include="MyFormula\excelParser.cs" />
+    <Compile Include="MyFormula\excelVisitor.cs" />
     <Compile Include="Rendering\BorderPainter.cs" />
     <Compile Include="Rendering\DrawingContext.cs" />
     <Compile Include="Rendering\PDF.cs" />
@@ -284,12 +298,6 @@
     <Compile Include="Drawing\Shapes\SmartShaps\BlockArcShape.cs" />
     <Compile Include="Drawing\Style.cs" />
     <Compile Include="Drawing\Text.cs" />
-    <Compile Include="Formula\Evaluator.cs" />
-    <Compile Include="Formula\FormulaExtension.cs" />
-    <Compile Include="Formula\FunctionNames.cs" />
-    <Compile Include="Formula\Functions.cs" />
-    <Compile Include="Formula\Parser.cs" />
-    <Compile Include="Formula\Refactor.cs" />
     <Compile Include="Graphics\Color.cs" />
     <Compile Include="Graphics\Font.cs" />
     <Compile Include="Graphics\HatchStyles.cs" />
@@ -376,5 +384,6 @@
     <Resource Include="Resources\pick_range.cur" />
     <Resource Include="Resources\theme1.xml" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -7,5 +7,27 @@
         xmlns:ReoGrid="clr-namespace:unvell.ReoGrid" x:Class="ReoGridWPF.MainWindow"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <ReoGrid:ReoGridControl Grid.Row="0" Margin="10,10,0,0"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="10*"/>
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0" FontSize="16">
+            <MenuItem Header="File">
+                <MenuItem Header="Open" />
+                <MenuItem Header="Save" />
+            </MenuItem>
+            <MenuItem Header="Devices">
+                <MenuItem Header="EXXO">
+                    <MenuItem Header="LIN1" IsCheckable="True" />
+                    <MenuItem Header="LIN2" IsCheckable="True" />
+                    <MenuItem Header="LIN3" IsCheckable="True" />
+                    <MenuItem Header="LIN4" IsCheckable="True" />
+                </MenuItem>
+            </MenuItem>
+        </Menu>
+        <ReoGrid:ReoGridControl Grid.Row="1"/>
+
+    </Grid>
+    
 </Window>

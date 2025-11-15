@@ -145,9 +145,12 @@ namespace unvell.ReoGrid.Formula
 		public const string COUNTIF_RU = "СЧЁТЕСЛИ";
 		public const string VLOOKUP_EN = "VLOOKUP";
 		public const string VLOOKUP_RU = "ВПР";
+        public const string HEX2DEC_EN = "HEX2DEC";
+        public const string HEX2DEC_RU = "HEX2DEC";
+        public const string DEC2HEX_EN = "DEC2HEX";
+        public const string DEC2HEX_RU = "DEC2HEX";
 
-
-	}
+    }
 }
 
 #endif // FORMULA

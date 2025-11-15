@@ -21,6 +21,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using unvell.ReoGrid.MyFormula;
 
 namespace unvell.ReoGrid.Formula
 {
@@ -40,19 +41,28 @@ namespace unvell.ReoGrid.Formula
 		/// <returns>syntax tree constructed from specified formula.</returns>
 		public static STNode Parse(IWorkbook workbook, Cell cell, string input)
 		{
-			ExcelFormulaLexer lexer = new ExcelFormulaLexer(workbook, cell, input);
-			var node = ReadExpr(lexer);
+            STNode node;
+            ExcelFormulaLexer lexer = new ExcelFormulaLexer(workbook, cell, input);
+#if true
+            EvalVisitor visitor = new EvalVisitor(workbook, cell.Worksheet);
+            node = visitor.Evaluate(lexer.Input);
+            if(node.Type == STNodeType.STRING)
+            {
+                cell.DataFormat = DataFormat.CellDataFormatFlag.Text;
+            }
+#else
+            node = ReadExpr(lexer);
 
-			if (lexer.CurrentToken != null && lexer.CurrentToken.Success)
-			{
-				throw CreateException(lexer, "unexpect token: " + lexer.CurrentToken.Value);
-			}
-
-			return node;
+            if (lexer.CurrentToken != null && lexer.CurrentToken.Success)
+            {
+                throw CreateException(lexer, "unexpect token: " + lexer.CurrentToken.Value);
+            }
+#endif
+            return node;
 		}
-		#endregion // Parser API
+#endregion // Parser API
 
-		#region Parsers
+#region Parsers
 		private static STNode ReadExpr(ExcelFormulaLexer lexer)
 		{
 			var node = ReadCompare(lexer);
@@ -433,7 +443,7 @@ namespace unvell.ReoGrid.Formula
 			return new FormulaParseException(msg, lexer.CommittedLength);
 		}
 
-		#region Commit & STNode Constructions
+#region Commit & STNode Constructions
 		private static bool CommitMatchNode(ExcelFormulaLexer lexer, string groupName, STNodeType type, out STNode node)
 		{
 			if (lexer.IsMatch(groupName))
@@ -485,11 +495,11 @@ namespace unvell.ReoGrid.Formula
 					return new STNode(type, start, len, nodes);
 			}
 		}
-		#endregion // Commit & STNode Constructions
+#endregion // Commit & STNode Constructions
 
-		#endregion // Parsers
+#endregion // Parsers
 
-		#region Dump Nodes
+#region Dump Nodes
 		///// <summary>
 		///// Recursive to iterate a syntax tree and dump its all of nodes
 		///// </summary>
@@ -502,11 +512,11 @@ namespace unvell.ReoGrid.Formula
 		//	node.DumpTree(sb, originalInput);
 		//	return sb.ToString();
 		//}
-		#endregion // Dump Nodes
+#endregion // Dump Nodes
 	}
-	#endregion Parser
+#endregion Parser
 
-	#region Lexer
+#region Lexer
 	internal class ExcelFormulaLexer
 	{
 		public IWorkbook Workbook { get; set; }
@@ -618,14 +628,14 @@ namespace unvell.ReoGrid.Formula
 			this.match = TokenRegex.Match(this.Input, this.Start);
 		}
 	}
-	#endregion
+#endregion
 
-	#region Nodes
+#region Nodes
 
-	#region STNode
+#region STNode
 	class STNode : IEnumerable<STNode>, ICloneable //: IReferenceNode
 	{
-		#region Attributes
+#region Attributes
 		/// <summary>
 		/// Children nodes
 		/// </summary>
@@ -645,9 +655,9 @@ namespace unvell.ReoGrid.Formula
 		/// Length of value in an input string
 		/// </summary>
 		public int Length { get; set; }
-		#endregion // Attributes
+#endregion // Attributes
 
-		#region Constructors
+#region Constructors
 		/// <summary>
 		/// Construct STNode by specified arguments
 		/// </summary>
@@ -673,9 +683,9 @@ namespace unvell.ReoGrid.Formula
 			this.Length = len;
 			this.Children = children;
 		}
-		#endregion // Constructors
+#endregion // Constructors
 
-		#region Dump
+#region Dump
 		///// <summary>
 		///// Dump tree into string
 		///// </summary>
@@ -699,7 +709,7 @@ namespace unvell.ReoGrid.Formula
 		//		}
 		//	}
 		//}
-		#endregion // Dump
+#endregion // Dump
 
 		/// <summary>
 		/// Get child node from specified position
@@ -718,7 +728,7 @@ namespace unvell.ReoGrid.Formula
 			}
 		}
 
-		#region Enum
+#region Enum
 		private IEnumerator<STNode> GetEnum()
 		{
 			if (this.Children != null && this.Children.Count > 0)
@@ -739,13 +749,14 @@ namespace unvell.ReoGrid.Formula
 		{
 			return this.GetEnum();
 		}
-		#endregion // Enum
+#endregion // Enum
 
-		#region Iteration
+#region Iteration
 		internal static void RecursivelyIterate(STNode node, Action<STNode> iterator)
 		{
-			if (node.Children != null && node.Children.Count > 0)
-			{
+            Console.WriteLine("Iter: " + node.Type + node);
+            if (node.Children != null && node.Children.Count > 0)
+			{       
 				foreach (var child in node)
 				{
 					RecursivelyIterate(child, iterator);
@@ -756,7 +767,7 @@ namespace unvell.ReoGrid.Formula
 				iterator(node);
 			}
 		}
-		#endregion // Iteration
+#endregion // Iteration
 
 		public override string ToString()
 		{
@@ -784,9 +795,9 @@ namespace unvell.ReoGrid.Formula
 			return node;
 		}
 	}
-	#endregion // STNode
+#endregion // STNode
 
-	#region NumberNode
+#region NumberNode
 	class STNumberNode : STNode
 	{
 		public double Value { get; set; }
@@ -801,9 +812,9 @@ namespace unvell.ReoGrid.Formula
 			return new STNumberNode(this.Value, this.Start, this.Length);
 		}
 	}
-	#endregion NumberNode
+#endregion NumberNode
 
-	#region StringNode
+#region StringNode
 	class STStringNode : STNode
 	{
 		internal string Text { get; set; }
@@ -813,13 +824,14 @@ namespace unvell.ReoGrid.Formula
 		{
 			if (input != null)
 			{
-				if (input[start] == '"' || input[start] == '\'')
+
+				if (input[0] == '"' || input[0] == '\'')
 				{
-					this.Text = input.Substring(start + 1, len - 2);
+					this.Text = input.Substring(1, input.Length - 2);
 				}
 				else
 				{
-					this.Text = input.Substring(start, len);
+					this.Text = input;
 				}
 			}
 		}
@@ -829,9 +841,9 @@ namespace unvell.ReoGrid.Formula
 			return new STStringNode(null, this.Start, this.Length) { Text = this.Text };
 		}
 	}
-	#endregion StringNode
+#endregion StringNode
 
-	#region IdentifierNode
+#region IdentifierNode
 	class STIdentifierNode : STNode
 	{
 		public Worksheet Worksheet { get; set; }
@@ -850,9 +862,9 @@ namespace unvell.ReoGrid.Formula
 			return new STIdentifierNode(this.Worksheet, this.Identifier, this.Start, this.Length);
 		}
 	}
-	#endregion IdentifierNode
+#endregion IdentifierNode
 
-	#region FunctionNode
+#region FunctionNode
 	class STFunctionNode : STNode
 	{
 		public string Name { get; set; }
@@ -879,9 +891,9 @@ namespace unvell.ReoGrid.Formula
 			return new STFunctionNode(this.Name, this.Start, this.Length, newChildren);
 		}
 	}
-	#endregion FunctionNode
+#endregion FunctionNode
 
-	#region CellNode
+#region CellNode
 	class STCellNode : STNode
 	{
 		public Worksheet Worksheet { get; set; }
@@ -900,9 +912,9 @@ namespace unvell.ReoGrid.Formula
 			return new STCellNode(this.Worksheet, this.Position, this.Type, this.Start, this.Length);
 		}
 	}
-	#endregion CellNode
+#endregion CellNode
 
-	#region RangeNode
+#region RangeNode
 	class STRangeNode : STNode
 	{
 		public Worksheet Worksheet { get; set; }
@@ -921,9 +933,9 @@ namespace unvell.ReoGrid.Formula
 			return new STRangeNode(this.Worksheet, this.Range, this.Start, this.Length);
 		}
 	}
-	#endregion RangeNode
+#endregion RangeNode
 
-	#region ValueNode
+#region ValueNode
 	class STValueNode : STNode
 	{
 		public FormulaValue Value { get; set; }
@@ -939,7 +951,7 @@ namespace unvell.ReoGrid.Formula
 			return new STValueNode(this.Value);
 		}
 	}
-	#endregion ValueNode
+#endregion ValueNode
 
 	/// <summary>
 	/// Determine the kind of type for node in a tree.
@@ -969,9 +981,9 @@ namespace unvell.ReoGrid.Formula
 		_FORMULA_VALUE,
 	}
 
-	#endregion Nodes
+#endregion Nodes
 
-	#region FormulaParseException
+#region FormulaParseException
 	/// <summary>
 	/// Exception thrown when any errors happen during formula parsing and evaluation.
 	/// </summary>
@@ -994,9 +1006,9 @@ namespace unvell.ReoGrid.Formula
 			this.Index = index;
 		}
 	}
-	#endregion // FormulaParseException
+#endregion // FormulaParseException
 
-	#region FormulaFormatFlag
+#region FormulaFormatFlag
 	enum FormulaFormatFlag : short
 	{
 		None,
@@ -1033,7 +1045,7 @@ namespace unvell.ReoGrid.Formula
 
 		Compact = FunctionNameAutoUppercase,
 	}
-	#endregion // FormulaFormatFlag
+#endregion // FormulaFormatFlag
 }
 
 #endif // FORMULA

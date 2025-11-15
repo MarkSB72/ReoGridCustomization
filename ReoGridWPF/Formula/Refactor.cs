@@ -234,7 +234,8 @@ namespace unvell.ReoGrid.Formula
 			#region Rebuilt Formula
 			STNode.RecursivelyIterate(node2, n =>
 			{
-				switch (n.Type)
+                Console.WriteLine("Iter out: " + n.Type + n);
+                switch (n.Type)
 				{
 					case STNodeType.CELL:
 						#region Cell Offset

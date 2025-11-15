@@ -43,7 +43,7 @@ using unvell.ReoGrid.Drawing;
 
 namespace unvell.ReoGrid.IO.OpenXML
 {
-	#region Reader
+	    #region Reader
 
 	internal sealed class ExcelReader
 	{
@@ -2351,7 +2351,8 @@ namespace unvell.ReoGrid.IO.OpenXML
 				if (label.strRef.formula != null
 					&& !string.IsNullOrEmpty(label.strRef.formula))
 				{
-					var serialNameVal = Formula.Evaluator.Evaluate(rgSheet.workbook, label.strRef.formula);
+					var serialNameVal = Formula.
+rgSheet.workbook, label.strRef.formula);
 
 					if (serialNameVal.type == Formula.FormulaValueType.Cell)
 					{
