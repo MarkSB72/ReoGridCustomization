@@ -1,0 +1,380 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D433F396-3B8C-4AA2-B4F4-C021B6BB346D}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>unvell.ReoGrid</RootNamespace>
+    <AssemblyName>ReoGridWPF</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;WPF FORMULA LANG_JP</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE;WPF FORMULA LANG_JP</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\netstandard1.0\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="ClipboardMonitor.cs" />
+    <Compile Include="EventArgs.cs" />
+    <Compile Include="Exceptions.cs" />
+    <Compile Include="ExtendTrigger.cs" />
+    <Compile Include="GenericExtends.cs" />
+    <Compile Include="Rendering\BorderPainter.cs" />
+    <Compile Include="Rendering\DrawingContext.cs" />
+    <Compile Include="Rendering\PDF.cs" />
+    <Compile Include="Rendering\RenderingInterface.cs" />
+    <Compile Include="Script\RSObjects.cs" />
+    <Compile Include="Script\ScriptExtend.cs" />
+    <Compile Include="Settings.cs" />
+    <Compile Include="Utility\ColorUtility.cs" />
+    <Compile Include="Utility\DotNet35ZipImpl.cs" />
+    <Compile Include="Utility\DotNetZipImpl.cs" />
+    <Compile Include="Utility\FileUtility.cs" />
+    <Compile Include="Utility\LangUtility.cs" />
+    <Compile Include="Utility\MeasureToolkit.cs" />
+    <Compile Include="Utility\PrinterUtility.cs" />
+    <Compile Include="Utility\RGUtility.cs" />
+    <Compile Include="Utility\StyleUtility.cs" />
+    <Compile Include="Utility\SystemIOZipImpl.cs" />
+    <Compile Include="Utility\TestHelper.cs" />
+    <Compile Include="Utility\XMLHelper.cs" />
+    <Compile Include="Utility\ZipFileArchive.cs" />
+    <Compile Include="Views\CellsForegroundView.cs" />
+    <Compile Include="Views\CellsViewport.cs" />
+    <Compile Include="Views\CommentView.cs" />
+    <Compile Include="Views\Controllers\IFreezableViewportController.cs" />
+    <Compile Include="Views\Controllers\IScalableViewportController.cs" />
+    <Compile Include="Views\Controllers\IScrollableViewportController.cs" />
+    <Compile Include="Views\Controllers\IViewportController.cs" />
+    <Compile Include="Views\Controllers\NormalViewportController.cs" />
+    <Compile Include="Views\Controllers\PageLayoutViewportController.cs" />
+    <Compile Include="Views\Controllers\ViewportController.cs" />
+    <Compile Include="Views\DrawingViewport.cs" />
+    <Compile Include="Views\GridRegion.cs" />
+    <Compile Include="Views\Header\ColumnHeaderView.cs" />
+    <Compile Include="Views\Header\HeaderViews.cs" />
+    <Compile Include="Views\Header\LeadHeaderView.cs" />
+    <Compile Include="Views\Header\RowHeaderView.cs" />
+    <Compile Include="Views\Header\SpaceView.cs" />
+    <Compile Include="Views\Header\XRulerView.cs" />
+    <Compile Include="Views\IRangeSelectableView.cs" />
+    <Compile Include="Views\IView.cs" />
+    <Compile Include="Views\IViewport.cs" />
+    <Compile Include="Views\LayerExtension.cs" />
+    <Compile Include="Views\LayerViewport.cs" />
+    <Compile Include="Views\OutlineViews.cs" />
+    <Compile Include="Views\SheetViewport.cs" />
+    <Compile Include="Views\View.cs" />
+    <Compile Include="Views\Viewport.cs" />
+    <Compile Include="Views\ViewTypes.cs" />
+    <Compile Include="Worksheet.cs" />
+    <Compile Include="WPF\FilterGUI.cs" />
+    <Compile Include="WPF\Platform.cs" />
+    <Compile Include="WPF\Renderer.cs" />
+    <Compile Include="WPF\SheetTabControl.cs" />
+    <Compile Include="WPF\Utility.cs" />
+    <Compile Include="WPF\WPFControl.cs" />
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Actions\AddOutlineAction.cs" />
+    <Compile Include="Actions\AutoFillSerialAction.cs" />
+    <Compile Include="Actions\BackupRangeInfo.cs" />
+    <Compile Include="Actions\BaseOutlineAction.cs" />
+    <Compile Include="Actions\BaseWorksheetAction.cs" />
+    <Compile Include="Actions\ClearOutlineAction.cs" />
+    <Compile Include="Actions\CollapseOutlineAction.cs" />
+    <Compile Include="Actions\CopyRangeAction.cs" />
+    <Compile Include="Actions\CreateAutoFilterAction.cs" />
+    <Compile Include="Actions\CutRangeAction.cs" />
+    <Compile Include="Actions\ExpandOutlineAction.cs" />
+    <Compile Include="Actions\HideColumnsAction.cs" />
+    <Compile Include="Actions\HideRowsAction.cs" />
+    <Compile Include="Actions\InsertColumnsAction.cs" />
+    <Compile Include="Actions\InsertRowsAction.cs" />
+    <Compile Include="Actions\InsertWorksheetAction.cs" />
+    <Compile Include="Actions\MergeRangeAction.cs" />
+    <Compile Include="Actions\MoveRangeAction.cs" />
+    <Compile Include="Actions\OutlineAction.cs" />
+    <Compile Include="Actions\RemoveColumnsAction.cs" />
+    <Compile Include="Actions\RemoveOutlineAction.cs" />
+    <Compile Include="Actions\RemoveRangeBorderAction.cs" />
+    <Compile Include="Actions\RemoveRangeDataAction.cs" />
+    <Compile Include="Actions\RemoveRangeStyleAction.cs" />
+    <Compile Include="Actions\RemoveRowsAction.cs" />
+    <Compile Include="Actions\RemoveWorksheetAction.cs" />
+    <Compile Include="Actions\SetCellDataAction.cs" />
+    <Compile Include="Actions\SetColumnsWidthAction.cs" />
+    <Compile Include="Actions\SetPartialGridAction.cs" />
+    <Compile Include="Actions\SetRangeBorderAction.cs" />
+    <Compile Include="Actions\SetRangeDataAction.cs" />
+    <Compile Include="Actions\SetRangeDataFormatAction.cs" />
+    <Compile Include="Actions\SetRangeStyleAction.cs" />
+    <Compile Include="Actions\SetRowsHeightAction.cs" />
+    <Compile Include="Actions\SetSortedRangeDataAction.cs" />
+    <Compile Include="Actions\StepRangeFontSizeAction.cs" />
+    <Compile Include="Actions\UnhideColumnsAction.cs" />
+    <Compile Include="Actions\UnhideRowsAction.cs" />
+    <Compile Include="Actions\UnmergeRangeAction.cs" />
+    <Compile Include="Actions\WorkbookAction.cs" />
+    <Compile Include="Actions\WorksheetActionGroup.cs" />
+    <Compile Include="Actions\WorksheetReusableAction.cs" />
+    <Compile Include="Actions\WorksheetReusableActionGroup.cs" />
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CellTypes\ButtonCell.cs" />
+    <Compile Include="CellTypes\CellBody.cs" />
+    <Compile Include="CellTypes\CellTypesManager.cs" />
+    <Compile Include="CellTypes\CheckboxCell.cs" />
+    <Compile Include="CellTypes\ColumnDropdownListCell.cs" />
+    <Compile Include="CellTypes\DatePickerCell.cs" />
+    <Compile Include="CellTypes\DropdownCell.cs" />
+    <Compile Include="CellTypes\DropdownListCell.cs" />
+    <Compile Include="CellTypes\HyperLinkCell.cs" />
+    <Compile Include="CellTypes\ICellBody.cs" />
+    <Compile Include="CellTypes\IHeaderBody.cs" />
+    <Compile Include="CellTypes\ImageButtonCell.cs" />
+    <Compile Include="CellTypes\ImageCell.cs" />
+    <Compile Include="CellTypes\NegativeProgressCell.cs" />
+    <Compile Include="CellTypes\NumberInputCell.cs" />
+    <Compile Include="CellTypes\ProgressCell.cs" />
+    <Compile Include="CellTypes\RadioButtonCell.cs" />
+    <Compile Include="Chart\AreaLine.cs" />
+    <Compile Include="Chart\Axis.cs" />
+    <Compile Include="Chart\Bar.cs" />
+    <Compile Include="Chart\Chart.cs" />
+    <Compile Include="Chart\Column.cs" />
+    <Compile Include="Chart\DataSource.cs" />
+    <Compile Include="Chart\Interface.cs" />
+    <Compile Include="Chart\Legend.cs" />
+    <Compile Include="Chart\Line.cs" />
+    <Compile Include="Chart\Pie.cs" />
+    <Compile Include="Chart\PlotView.cs" />
+    <Compile Include="Chart\Style.cs" />
+    <Compile Include="Chart\Title.cs" />
+    <Compile Include="Chart\Utility.cs" />
+    <Compile Include="Common\ActionManager.cs" />
+    <Compile Include="Common\GraphicsToolkit.cs" />
+    <Compile Include="Common\Logger.cs" />
+    <Compile Include="Common\ResourcePoolManager.cs" />
+    <Compile Include="Common\TextFormatHelper.cs" />
+    <Compile Include="Common\Toolkit.cs" />
+    <Compile Include="Common\Win32.cs" />
+    <Compile Include="Control\ControlShare.cs" />
+    <Compile Include="Control\Interfaces.cs" />
+    <Compile Include="Control\ISheetTabControl.cs" />
+    <Compile Include="Core\AutoFillSerial\AutoFillSection.cs" />
+    <Compile Include="Core\AutoFillSerial\AutoFillSectionEntryFactory.cs" />
+    <Compile Include="Core\AutoFillSerial\AutoFillSequence.cs" />
+    <Compile Include="Core\AutoFillSerial\IAutoFillSectionEntry.cs" />
+    <Compile Include="Core\AutoFillSerial\NullAutoFillSectionEntry.cs" />
+    <Compile Include="Core\AutoFillSerial\NumericalAutoFillSectionEntry.cs" />
+    <Compile Include="Core\AutoFillSerial\TextAutoFillSectionEntry.cs" />
+    <Compile Include="Core\Border.cs" />
+    <Compile Include="Core\Cell.cs" />
+    <Compile Include="Core\Cell\Merge.cs" />
+    <Compile Include="Core\Cell\Text.cs" />
+    <Compile Include="Core\Clipboard.cs" />
+    <Compile Include="Core\Comment.cs" />
+    <Compile Include="Core\CSV.cs" />
+    <Compile Include="Core\Data.cs" />
+    <Compile Include="Core\DataBind.cs" />
+    <Compile Include="Core\DataFormat.cs" />
+    <Compile Include="Core\Drawing.cs" />
+    <Compile Include="Core\FilterSort.cs" />
+    <Compile Include="Core\Formula.cs" />
+    <Compile Include="Core\Header.cs" />
+    <Compile Include="Core\Outline.cs" />
+    <Compile Include="Core\PartialGrid.cs" />
+    <Compile Include="Core\Position.cs" />
+    <Compile Include="Core\Print.cs" />
+    <Compile Include="Core\Range.cs" />
+    <Compile Include="Core\Range\HighlightRange.cs" />
+    <Compile Include="Core\Range\Merge.cs" />
+    <Compile Include="Core\Range\NamedRange.cs" />
+    <Compile Include="Core\Range\ReferenceRange.cs" />
+    <Compile Include="Core\Style.cs" />
+    <Compile Include="Core\ViewControl.cs" />
+    <Compile Include="Core\Workbook\Appearance.cs" />
+    <Compile Include="Core\Workbook\Languages.cs" />
+    <Compile Include="Core\Workbook\Workbook.cs" />
+    <Compile Include="Core\Workbook\WorkbookInterface.cs" />
+    <Compile Include="Core\Workbook\WorksheetCollection.cs" />
+    <Compile Include="Core\Worksheet\Edit.cs" />
+    <Compile Include="Core\Worksheet\Enums.cs" />
+    <Compile Include="Core\Worksheet\InitReset.cs" />
+    <Compile Include="Core\Worksheet\PositionCalc.cs" />
+    <Compile Include="Core\Worksheet\Selection.cs" />
+    <Compile Include="Core\Worksheet\Settings.cs" />
+    <Compile Include="Core\Worksheet\Utility.cs" />
+    <Compile Include="Core\Worksheet\WorksheetInterface.cs" />
+    <Compile Include="DataFormat\CurrencyDataFormatter.cs" />
+    <Compile Include="DataFormat\DataFormatterManager.cs" />
+    <Compile Include="DataFormat\DateTimeDataFormatter.cs" />
+    <Compile Include="DataFormat\GeneralDataFormatter.cs" />
+    <Compile Include="DataFormat\NumberDataFormatter.cs" />
+    <Compile Include="DataFormat\PercentDataFormatter.cs" />
+    <Compile Include="DataFormat\TextDataFormatter.cs" />
+    <Compile Include="Data\AutoFilter.cs" />
+    <Compile Include="Data\DataSource.cs" />
+    <Compile Include="Data\DataStruct.cs" />
+    <Compile Include="Drawing\Canvas.cs" />
+    <Compile Include="Drawing\Component.cs" />
+    <Compile Include="Drawing\DrawingContext.cs" />
+    <Compile Include="Drawing\DrawingObjects.cs" />
+    <Compile Include="Drawing\Events.cs" />
+    <Compile Include="Drawing\IDrawing.cs" />
+    <Compile Include="Drawing\IFloating.cs" />
+    <Compile Include="Drawing\Image.cs" />
+    <Compile Include="Drawing\Layout.cs" />
+    <Compile Include="Drawing\Shapes\BasicShapes.cs" />
+    <Compile Include="Drawing\Shapes\DiamondShape.cs" />
+    <Compile Include="Drawing\Shapes\Line.cs" />
+    <Compile Include="Drawing\Shapes\ProShapes.cs" />
+    <Compile Include="Drawing\Shapes\ShapeObject.cs" />
+    <Compile Include="Drawing\Shapes\SmartShaps\BlockArcShape.cs" />
+    <Compile Include="Drawing\Style.cs" />
+    <Compile Include="Drawing\Text.cs" />
+    <Compile Include="Formula\Evaluator.cs" />
+    <Compile Include="Formula\FormulaExtension.cs" />
+    <Compile Include="Formula\FunctionNames.cs" />
+    <Compile Include="Formula\Functions.cs" />
+    <Compile Include="Formula\Parser.cs" />
+    <Compile Include="Formula\Refactor.cs" />
+    <Compile Include="Graphics\Color.cs" />
+    <Compile Include="Graphics\Font.cs" />
+    <Compile Include="Graphics\HatchStyles.cs" />
+    <Compile Include="Graphics\IBrush.cs" />
+    <Compile Include="Graphics\IGraphics.cs" />
+    <Compile Include="Graphics\LineStyle.cs" />
+    <Compile Include="Graphics\Matrix.cs" />
+    <Compile Include="Graphics\Point.cs" />
+    <Compile Include="Graphics\Rectangle.cs" />
+    <Compile Include="Graphics\Size.cs" />
+    <Compile Include="Interaction\CursorStyle.cs" />
+    <Compile Include="Interaction\KeyCode.cs" />
+    <Compile Include="Interaction\MouseButtons.cs" />
+    <Compile Include="Interaction\ToggleStatus.cs" />
+    <Compile Include="Interaction\Visual.cs" />
+    <Compile Include="IO\CSVFormat.cs" />
+    <Compile Include="IO\ExcelReader.cs" />
+    <Compile Include="IO\ExcelSchame.cs" />
+    <Compile Include="IO\ExcelWriter.cs" />
+    <Compile Include="IO\FileFormat.cs" />
+    <Compile Include="IO\HTMLExporter.cs" />
+    <Compile Include="IO\OpenXMLUtility.cs" />
+    <Compile Include="IO\RGFFormat.cs" />
+    <Compile Include="IO\XMLFileFormat.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Print\GDIPrint.cs" />
+    <Compile Include="Print\PaperSize.cs" />
+    <Compile Include="Print\PDFPrint.cs" />
+    <Compile Include="Print\PrintInterface.cs" />
+    <Compile Include="Print\PrintSession.cs" />
+    <Compile Include="Print\PrintSettings.cs" />
+    <Compile Include="Print\WPFPrinter.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\DateTimeFormat.Designer.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\DateTimeFormat.it.resx" />
+    <EmbeddedResource Include="Properties\DateTimeFormat.resx" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\launchSettings.json" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\base_lib.reo" />
+    <None Include="Resources\blank.xlsx" />
+    <None Include="Resources\eye_16xLG.png.dat" />
+    <None Include="Resources\icon_list.png.dat" />
+    <None Include="Resources\NewBuildDefinition_8952.png.dat" />
+    <None Include="Resources\NewBuildDefinition_8952_inactive.png.dat" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\all_design.png" />
+    <Resource Include="Resources\all_design_32.png" />
+    <Resource Include="Resources\cell_merge_bak.png" />
+    <Resource Include="Resources\cross.cur" />
+    <Resource Include="Resources\EULA_EN.txt" />
+    <Resource Include="Resources\full_col_select.cur" />
+    <Resource Include="Resources\full_row_select.cur" />
+    <Resource Include="Resources\grid_select.cur" />
+    <Resource Include="Resources\none_border.png" />
+    <Resource Include="Resources\pick_range.cur" />
+    <Resource Include="Resources\theme1.xml" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
