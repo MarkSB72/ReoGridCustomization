@@ -36,11 +36,12 @@ public partial class excelParser : Parser {
 	protected static DFA[] decisionToDFA;
 	protected static PredictionContextCache sharedContextCache = new PredictionContextCache();
 	public const int
-		T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, TRUE=9, 
-		FALSE=10, ABS=11, AVERAGE=12, COUNT=13, IF=14, MAX=15, MIN=16, SUM=17, 
-		VLOOKUP=18, INDEX=19, MATCH=20, CONCATENATE=21, TEXT=22, TODAY=23, NOW=24, 
-		LOG=25, EXP=26, HEX2DEC=27, DEC2HEX=28, STRING=29, NUMBER=30, CELL_REFERENCE=31, 
-		NEWLINE=32, WS=33;
+		T__0=1, T__1=2, T__2=3, T__3=4, T__4=5, T__5=6, T__6=7, T__7=8, T__8=9, 
+		TRUE=10, FALSE=11, ABS=12, AVERAGE=13, COUNT=14, IF=15, MAX=16, MIN=17, 
+		SUM=18, VLOOKUP=19, INDEX=20, MATCH=21, CONCATENATE=22, TEXT=23, TODAY=24, 
+		NOW=25, LOG=26, EXP=27, HEX2DEC=28, DEC2HEX=29, HEX2BIN=30, DEC2BIN=31, 
+		STRING=32, NUMBER=33, RANGE_REFERENCE=34, CELL_REFERENCE=35, NEWLINE=36, 
+		WS=37;
 	public const int
 		RULE_prog = 0, RULE_formula = 1, RULE_expression = 2, RULE_functionCall = 3, 
 		RULE_argumentList = 4, RULE_unaryOp = 5;
@@ -49,16 +50,18 @@ public partial class excelParser : Parser {
 	};
 
 	private static readonly string[] _LiteralNames = {
-		null, "'*'", "'/'", "'+'", "'-'", "'=='", "'('", "')'", "','", "'TRUE'", 
-		"'FALSE'", "'ABS'", "'AVERAGE'", "'COUNT'", "'IF'", "'MAX'", "'MIN'", 
-		"'SUM'", "'VLOOKUP'", "'INDEX'", "'MATCH'", "'CONCATENATE'", "'TEXT'", 
-		"'TODAY'", "'NOW'", "'LOG'", "'EXP'", "'HEX2DEC'", "'DEC2HEX'"
+		null, "'*'", "'/'", "'+'", "'-'", "'=='", "'&'", "'('", "')'", "','", 
+		"'TRUE'", "'FALSE'", "'ABS'", "'AVERAGE'", "'COUNT'", "'IF'", "'MAX'", 
+		"'MIN'", "'SUM'", "'VLOOKUP'", "'INDEX'", "'MATCH'", "'CONCATENATE'", 
+		"'TEXT'", "'TODAY'", "'NOW'", "'LOG'", "'EXP'", "'HEX2DEC'", "'DEC2HEX'", 
+		"'HEX2BIN'", "'DEC2BIN'"
 	};
 	private static readonly string[] _SymbolicNames = {
-		null, null, null, null, null, null, null, null, null, "TRUE", "FALSE", 
+		null, null, null, null, null, null, null, null, null, null, "TRUE", "FALSE", 
 		"ABS", "AVERAGE", "COUNT", "IF", "MAX", "MIN", "SUM", "VLOOKUP", "INDEX", 
 		"MATCH", "CONCATENATE", "TEXT", "TODAY", "NOW", "LOG", "EXP", "HEX2DEC", 
-		"DEC2HEX", "STRING", "NUMBER", "CELL_REFERENCE", "NEWLINE", "WS"
+		"DEC2HEX", "HEX2BIN", "DEC2BIN", "STRING", "NUMBER", "RANGE_REFERENCE", 
+		"CELL_REFERENCE", "NEWLINE", "WS"
 	};
 	public static readonly IVocabulary DefaultVocabulary = new Vocabulary(_LiteralNames, _SymbolicNames);
 
@@ -133,7 +136,7 @@ public partial class excelParser : Parser {
 				State = 15;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 4160766040L) != 0) );
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 68652888216L) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -282,6 +285,31 @@ public partial class excelParser : Parser {
 			else return visitor.VisitChildren(this);
 		}
 	}
+	public partial class ConnectContext : ExpressionContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext[] expression() {
+			return GetRuleContexts<ExpressionContext>();
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression(int i) {
+			return GetRuleContext<ExpressionContext>(i);
+		}
+		public ConnectContext(ExpressionContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitConnect(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class Range_RefContext : ExpressionContext {
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode RANGE_REFERENCE() { return GetToken(excelParser.RANGE_REFERENCE, 0); }
+		public Range_RefContext(ExpressionContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitRange_Ref(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
 	public partial class TextContext : ExpressionContext {
 		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode STRING() { return GetToken(excelParser.STRING, 0); }
 		public TextContext(ExpressionContext context) { CopyFrom(context); }
@@ -332,7 +360,7 @@ public partial class excelParser : Parser {
 			int _alt;
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 30;
+			State = 31;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case T__2:
@@ -373,35 +401,54 @@ public partial class excelParser : Parser {
 				Match(CELL_REFERENCE);
 				}
 				break;
+			case RANGE_REFERENCE:
+				{
+				_localctx = new Range_RefContext(_localctx);
+				Context = _localctx;
+				_prevctx = _localctx;
+				State = 25;
+				Match(RANGE_REFERENCE);
+				}
+				break;
+			case ABS:
+			case AVERAGE:
+			case COUNT:
 			case IF:
+			case MAX:
+			case MIN:
+			case SUM:
+			case LOG:
+			case EXP:
 			case HEX2DEC:
 			case DEC2HEX:
+			case HEX2BIN:
+			case DEC2BIN:
 				{
 				_localctx = new Func_CallContext(_localctx);
 				Context = _localctx;
 				_prevctx = _localctx;
-				State = 25;
+				State = 26;
 				functionCall();
 				}
 				break;
-			case T__5:
+			case T__6:
 				{
 				_localctx = new Sub_ExprContext(_localctx);
 				Context = _localctx;
 				_prevctx = _localctx;
-				State = 26;
-				Match(T__5);
 				State = 27;
-				expression(0);
-				State = 28;
 				Match(T__6);
+				State = 28;
+				expression(0);
+				State = 29;
+				Match(T__7);
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
 			}
 			Context.Stop = TokenStream.LT(-1);
-			State = 43;
+			State = 47;
 			ErrorHandler.Sync(this);
 			_alt = Interpreter.AdaptivePredict(TokenStream,3,Context);
 			while ( _alt!=2 && _alt!=global::Antlr4.Runtime.Atn.ATN.INVALID_ALT_NUMBER ) {
@@ -410,16 +457,16 @@ public partial class excelParser : Parser {
 						TriggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					State = 41;
+					State = 45;
 					ErrorHandler.Sync(this);
 					switch ( Interpreter.AdaptivePredict(TokenStream,2,Context) ) {
 					case 1:
 						{
 						_localctx = new MulDivContext(new ExpressionContext(_parentctx, _parentState));
 						PushNewRecursionContext(_localctx, _startState, RULE_expression);
-						State = 32;
-						if (!(Precpred(Context, 8))) throw new FailedPredicateException(this, "Precpred(Context, 8)");
 						State = 33;
+						if (!(Precpred(Context, 10))) throw new FailedPredicateException(this, "Precpred(Context, 10)");
+						State = 34;
 						((MulDivContext)_localctx).op = TokenStream.LT(1);
 						_la = TokenStream.LA(1);
 						if ( !(_la==T__0 || _la==T__1) ) {
@@ -429,17 +476,17 @@ public partial class excelParser : Parser {
 							ErrorHandler.ReportMatch(this);
 						    Consume();
 						}
-						State = 34;
-						expression(9);
+						State = 35;
+						expression(11);
 						}
 						break;
 					case 2:
 						{
 						_localctx = new AddSubContext(new ExpressionContext(_parentctx, _parentState));
 						PushNewRecursionContext(_localctx, _startState, RULE_expression);
-						State = 35;
-						if (!(Precpred(Context, 7))) throw new FailedPredicateException(this, "Precpred(Context, 7)");
 						State = 36;
+						if (!(Precpred(Context, 9))) throw new FailedPredicateException(this, "Precpred(Context, 9)");
+						State = 37;
 						((AddSubContext)_localctx).op = TokenStream.LT(1);
 						_la = TokenStream.LA(1);
 						if ( !(_la==T__2 || _la==T__3) ) {
@@ -449,26 +496,38 @@ public partial class excelParser : Parser {
 							ErrorHandler.ReportMatch(this);
 						    Consume();
 						}
-						State = 37;
-						expression(8);
+						State = 38;
+						expression(10);
 						}
 						break;
 					case 3:
 						{
 						_localctx = new EqualContext(new ExpressionContext(_parentctx, _parentState));
 						PushNewRecursionContext(_localctx, _startState, RULE_expression);
-						State = 38;
-						if (!(Precpred(Context, 6))) throw new FailedPredicateException(this, "Precpred(Context, 6)");
 						State = 39;
-						Match(T__4);
+						if (!(Precpred(Context, 8))) throw new FailedPredicateException(this, "Precpred(Context, 8)");
 						State = 40;
-						expression(7);
+						Match(T__4);
+						State = 41;
+						expression(9);
+						}
+						break;
+					case 4:
+						{
+						_localctx = new ConnectContext(new ExpressionContext(_parentctx, _parentState));
+						PushNewRecursionContext(_localctx, _startState, RULE_expression);
+						State = 42;
+						if (!(Precpred(Context, 7))) throw new FailedPredicateException(this, "Precpred(Context, 7)");
+						State = 43;
+						Match(T__5);
+						State = 44;
+						expression(8);
 						}
 						break;
 					}
 					} 
 				}
-				State = 45;
+				State = 49;
 				ErrorHandler.Sync(this);
 				_alt = Interpreter.AdaptivePredict(TokenStream,3,Context);
 			}
@@ -495,6 +554,34 @@ public partial class excelParser : Parser {
 		public FunctionCallContext() { }
 		public virtual void CopyFrom(FunctionCallContext context) {
 			base.CopyFrom(context);
+		}
+	}
+	public partial class MAXContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
+			return GetRuleContext<ArgumentListContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode MAX() { return GetToken(excelParser.MAX, 0); }
+		public MAXContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitMAX(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class LOGContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode LOG() { return GetToken(excelParser.LOG, 0); }
+		public LOGContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitLOG(this);
+			else return visitor.VisitChildren(this);
 		}
 	}
 	public partial class HEX2DECContext : FunctionCallContext {
@@ -525,6 +612,104 @@ public partial class excelParser : Parser {
 			else return visitor.VisitChildren(this);
 		}
 	}
+	public partial class SUMContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
+			return GetRuleContext<ArgumentListContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode SUM() { return GetToken(excelParser.SUM, 0); }
+		public SUMContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitSUM(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class ABSContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode ABS() { return GetToken(excelParser.ABS, 0); }
+		public ABSContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitABS(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class MINContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
+			return GetRuleContext<ArgumentListContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode MIN() { return GetToken(excelParser.MIN, 0); }
+		public MINContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitMIN(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class AVERAGEContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
+			return GetRuleContext<ArgumentListContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode AVERAGE() { return GetToken(excelParser.AVERAGE, 0); }
+		public AVERAGEContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitAVERAGE(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class DEC2BINContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode DEC2BIN() { return GetToken(excelParser.DEC2BIN, 0); }
+		public DEC2BINContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitDEC2BIN(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class COUNTContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
+			return GetRuleContext<ArgumentListContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode COUNT() { return GetToken(excelParser.COUNT, 0); }
+		public COUNTContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitCOUNT(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
+	public partial class EXPContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode EXP() { return GetToken(excelParser.EXP, 0); }
+		public EXPContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitEXP(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
 	public partial class IFContext : FunctionCallContext {
 		public IToken op;
 		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext[] expression() {
@@ -542,63 +727,217 @@ public partial class excelParser : Parser {
 			else return visitor.VisitChildren(this);
 		}
 	}
+	public partial class HEX2BINContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ExpressionContext expression() {
+			return GetRuleContext<ExpressionContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode HEX2BIN() { return GetToken(excelParser.HEX2BIN, 0); }
+		public HEX2BINContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitHEX2BIN(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
 
 	[RuleVersion(0)]
 	public FunctionCallContext functionCall() {
 		FunctionCallContext _localctx = new FunctionCallContext(Context, State);
 		EnterRule(_localctx, 6, RULE_functionCall);
 		try {
-			State = 65;
+			State = 119;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
-			case IF:
-				_localctx = new IFContext(_localctx);
+			case ABS:
+				_localctx = new ABSContext(_localctx);
 				EnterOuterAlt(_localctx, 1);
 				{
-				State = 46;
-				((IFContext)_localctx).op = Match(IF);
-				State = 47;
-				Match(T__5);
-				State = 48;
-				expression(0);
-				State = 49;
-				Match(T__7);
 				State = 50;
-				expression(0);
+				((ABSContext)_localctx).op = Match(ABS);
 				State = 51;
-				Match(T__7);
+				Match(T__6);
 				State = 52;
 				expression(0);
 				State = 53;
+				Match(T__7);
+				}
+				break;
+			case AVERAGE:
+				_localctx = new AVERAGEContext(_localctx);
+				EnterOuterAlt(_localctx, 2);
+				{
+				State = 55;
+				((AVERAGEContext)_localctx).op = Match(AVERAGE);
+				State = 56;
 				Match(T__6);
+				State = 57;
+				argumentList();
+				State = 58;
+				Match(T__7);
+				}
+				break;
+			case COUNT:
+				_localctx = new COUNTContext(_localctx);
+				EnterOuterAlt(_localctx, 3);
+				{
+				State = 60;
+				((COUNTContext)_localctx).op = Match(COUNT);
+				State = 61;
+				Match(T__6);
+				State = 62;
+				argumentList();
+				State = 63;
+				Match(T__7);
+				}
+				break;
+			case IF:
+				_localctx = new IFContext(_localctx);
+				EnterOuterAlt(_localctx, 4);
+				{
+				State = 65;
+				((IFContext)_localctx).op = Match(IF);
+				State = 66;
+				Match(T__6);
+				State = 67;
+				expression(0);
+				State = 68;
+				Match(T__8);
+				State = 69;
+				expression(0);
+				State = 70;
+				Match(T__8);
+				State = 71;
+				expression(0);
+				State = 72;
+				Match(T__7);
+				}
+				break;
+			case MAX:
+				_localctx = new MAXContext(_localctx);
+				EnterOuterAlt(_localctx, 5);
+				{
+				State = 74;
+				((MAXContext)_localctx).op = Match(MAX);
+				State = 75;
+				Match(T__6);
+				State = 76;
+				argumentList();
+				State = 77;
+				Match(T__7);
+				}
+				break;
+			case MIN:
+				_localctx = new MINContext(_localctx);
+				EnterOuterAlt(_localctx, 6);
+				{
+				State = 79;
+				((MINContext)_localctx).op = Match(MIN);
+				State = 80;
+				Match(T__6);
+				State = 81;
+				argumentList();
+				State = 82;
+				Match(T__7);
+				}
+				break;
+			case SUM:
+				_localctx = new SUMContext(_localctx);
+				EnterOuterAlt(_localctx, 7);
+				{
+				State = 84;
+				((SUMContext)_localctx).op = Match(SUM);
+				State = 85;
+				Match(T__6);
+				State = 86;
+				argumentList();
+				State = 87;
+				Match(T__7);
+				}
+				break;
+			case LOG:
+				_localctx = new LOGContext(_localctx);
+				EnterOuterAlt(_localctx, 8);
+				{
+				State = 89;
+				((LOGContext)_localctx).op = Match(LOG);
+				State = 90;
+				Match(T__6);
+				State = 91;
+				expression(0);
+				State = 92;
+				Match(T__7);
+				}
+				break;
+			case EXP:
+				_localctx = new EXPContext(_localctx);
+				EnterOuterAlt(_localctx, 9);
+				{
+				State = 94;
+				((EXPContext)_localctx).op = Match(EXP);
+				State = 95;
+				Match(T__6);
+				State = 96;
+				expression(0);
+				State = 97;
+				Match(T__7);
 				}
 				break;
 			case HEX2DEC:
 				_localctx = new HEX2DECContext(_localctx);
-				EnterOuterAlt(_localctx, 2);
+				EnterOuterAlt(_localctx, 10);
 				{
-				State = 55;
+				State = 99;
 				((HEX2DECContext)_localctx).op = Match(HEX2DEC);
-				State = 56;
-				Match(T__5);
-				State = 57;
-				expression(0);
-				State = 58;
+				State = 100;
 				Match(T__6);
+				State = 101;
+				expression(0);
+				State = 102;
+				Match(T__7);
 				}
 				break;
 			case DEC2HEX:
 				_localctx = new DEC2HEXContext(_localctx);
-				EnterOuterAlt(_localctx, 3);
+				EnterOuterAlt(_localctx, 11);
 				{
-				State = 60;
+				State = 104;
 				((DEC2HEXContext)_localctx).op = Match(DEC2HEX);
-				State = 61;
-				Match(T__5);
-				State = 62;
-				expression(0);
-				State = 63;
+				State = 105;
 				Match(T__6);
+				State = 106;
+				expression(0);
+				State = 107;
+				Match(T__7);
+				}
+				break;
+			case HEX2BIN:
+				_localctx = new HEX2BINContext(_localctx);
+				EnterOuterAlt(_localctx, 12);
+				{
+				State = 109;
+				((HEX2BINContext)_localctx).op = Match(HEX2BIN);
+				State = 110;
+				Match(T__6);
+				State = 111;
+				expression(0);
+				State = 112;
+				Match(T__7);
+				}
+				break;
+			case DEC2BIN:
+				_localctx = new DEC2BINContext(_localctx);
+				EnterOuterAlt(_localctx, 13);
+				{
+				State = 114;
+				((DEC2BINContext)_localctx).op = Match(DEC2BIN);
+				State = 115;
+				Match(T__6);
+				State = 116;
+				expression(0);
+				State = 117;
+				Match(T__7);
 				}
 				break;
 			default:
@@ -644,21 +983,21 @@ public partial class excelParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 67;
+			State = 121;
 			expression(0);
-			State = 72;
+			State = 126;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
-			while (_la==T__7) {
+			while (_la==T__8) {
 				{
 				{
-				State = 68;
-				Match(T__7);
-				State = 69;
+				State = 122;
+				Match(T__8);
+				State = 123;
 				expression(0);
 				}
 				}
-				State = 74;
+				State = 128;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -701,7 +1040,7 @@ public partial class excelParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 75;
+			State = 129;
 			_localctx.op = TokenStream.LT(1);
 			_la = TokenStream.LA(1);
 			if ( !(_la==T__2 || _la==T__3) ) {
@@ -711,7 +1050,7 @@ public partial class excelParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 76;
+			State = 130;
 			expression(0);
 			}
 		}
@@ -734,37 +1073,56 @@ public partial class excelParser : Parser {
 	}
 	private bool expression_sempred(ExpressionContext _localctx, int predIndex) {
 		switch (predIndex) {
-		case 0: return Precpred(Context, 8);
-		case 1: return Precpred(Context, 7);
-		case 2: return Precpred(Context, 6);
+		case 0: return Precpred(Context, 10);
+		case 1: return Precpred(Context, 9);
+		case 2: return Precpred(Context, 8);
+		case 3: return Precpred(Context, 7);
 		}
 		return true;
 	}
 
 	private static int[] _serializedATN = {
-		4,1,33,79,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,4,0,14,8,
-		0,11,0,12,0,15,1,1,1,1,1,1,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,3,2,
-		31,8,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,5,2,42,8,2,10,2,12,2,45,9,2,
+		4,1,37,133,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,4,0,14,
+		8,0,11,0,12,0,15,1,1,1,1,1,1,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,
+		2,3,2,32,8,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,5,2,46,8,
+		2,10,2,12,2,49,9,2,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,
 		1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,
-		3,1,3,3,3,66,8,3,1,4,1,4,1,4,5,4,71,8,4,10,4,12,4,74,9,4,1,5,1,5,1,5,1,
-		5,0,1,4,6,0,2,4,6,8,10,0,2,1,0,1,2,1,0,3,4,84,0,13,1,0,0,0,2,17,1,0,0,
-		0,4,30,1,0,0,0,6,65,1,0,0,0,8,67,1,0,0,0,10,75,1,0,0,0,12,14,3,2,1,0,13,
-		12,1,0,0,0,14,15,1,0,0,0,15,13,1,0,0,0,15,16,1,0,0,0,16,1,1,0,0,0,17,18,
-		3,4,2,0,18,19,5,32,0,0,19,3,1,0,0,0,20,21,6,2,-1,0,21,31,3,10,5,0,22,31,
-		5,30,0,0,23,31,5,29,0,0,24,31,5,31,0,0,25,31,3,6,3,0,26,27,5,6,0,0,27,
-		28,3,4,2,0,28,29,5,7,0,0,29,31,1,0,0,0,30,20,1,0,0,0,30,22,1,0,0,0,30,
-		23,1,0,0,0,30,24,1,0,0,0,30,25,1,0,0,0,30,26,1,0,0,0,31,43,1,0,0,0,32,
-		33,10,8,0,0,33,34,7,0,0,0,34,42,3,4,2,9,35,36,10,7,0,0,36,37,7,1,0,0,37,
-		42,3,4,2,8,38,39,10,6,0,0,39,40,5,5,0,0,40,42,3,4,2,7,41,32,1,0,0,0,41,
-		35,1,0,0,0,41,38,1,0,0,0,42,45,1,0,0,0,43,41,1,0,0,0,43,44,1,0,0,0,44,
-		5,1,0,0,0,45,43,1,0,0,0,46,47,5,14,0,0,47,48,5,6,0,0,48,49,3,4,2,0,49,
-		50,5,8,0,0,50,51,3,4,2,0,51,52,5,8,0,0,52,53,3,4,2,0,53,54,5,7,0,0,54,
-		66,1,0,0,0,55,56,5,27,0,0,56,57,5,6,0,0,57,58,3,4,2,0,58,59,5,7,0,0,59,
-		66,1,0,0,0,60,61,5,28,0,0,61,62,5,6,0,0,62,63,3,4,2,0,63,64,5,7,0,0,64,
-		66,1,0,0,0,65,46,1,0,0,0,65,55,1,0,0,0,65,60,1,0,0,0,66,7,1,0,0,0,67,72,
-		3,4,2,0,68,69,5,8,0,0,69,71,3,4,2,0,70,68,1,0,0,0,71,74,1,0,0,0,72,70,
-		1,0,0,0,72,73,1,0,0,0,73,9,1,0,0,0,74,72,1,0,0,0,75,76,7,1,0,0,76,77,3,
-		4,2,0,77,11,1,0,0,0,6,15,30,41,43,65,72
+		3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,
+		1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,
+		3,1,3,1,3,1,3,3,3,120,8,3,1,4,1,4,1,4,5,4,125,8,4,10,4,12,4,128,9,4,1,
+		5,1,5,1,5,1,5,0,1,4,6,0,2,4,6,8,10,0,2,1,0,1,2,1,0,3,4,150,0,13,1,0,0,
+		0,2,17,1,0,0,0,4,31,1,0,0,0,6,119,1,0,0,0,8,121,1,0,0,0,10,129,1,0,0,0,
+		12,14,3,2,1,0,13,12,1,0,0,0,14,15,1,0,0,0,15,13,1,0,0,0,15,16,1,0,0,0,
+		16,1,1,0,0,0,17,18,3,4,2,0,18,19,5,36,0,0,19,3,1,0,0,0,20,21,6,2,-1,0,
+		21,32,3,10,5,0,22,32,5,33,0,0,23,32,5,32,0,0,24,32,5,35,0,0,25,32,5,34,
+		0,0,26,32,3,6,3,0,27,28,5,7,0,0,28,29,3,4,2,0,29,30,5,8,0,0,30,32,1,0,
+		0,0,31,20,1,0,0,0,31,22,1,0,0,0,31,23,1,0,0,0,31,24,1,0,0,0,31,25,1,0,
+		0,0,31,26,1,0,0,0,31,27,1,0,0,0,32,47,1,0,0,0,33,34,10,10,0,0,34,35,7,
+		0,0,0,35,46,3,4,2,11,36,37,10,9,0,0,37,38,7,1,0,0,38,46,3,4,2,10,39,40,
+		10,8,0,0,40,41,5,5,0,0,41,46,3,4,2,9,42,43,10,7,0,0,43,44,5,6,0,0,44,46,
+		3,4,2,8,45,33,1,0,0,0,45,36,1,0,0,0,45,39,1,0,0,0,45,42,1,0,0,0,46,49,
+		1,0,0,0,47,45,1,0,0,0,47,48,1,0,0,0,48,5,1,0,0,0,49,47,1,0,0,0,50,51,5,
+		12,0,0,51,52,5,7,0,0,52,53,3,4,2,0,53,54,5,8,0,0,54,120,1,0,0,0,55,56,
+		5,13,0,0,56,57,5,7,0,0,57,58,3,8,4,0,58,59,5,8,0,0,59,120,1,0,0,0,60,61,
+		5,14,0,0,61,62,5,7,0,0,62,63,3,8,4,0,63,64,5,8,0,0,64,120,1,0,0,0,65,66,
+		5,15,0,0,66,67,5,7,0,0,67,68,3,4,2,0,68,69,5,9,0,0,69,70,3,4,2,0,70,71,
+		5,9,0,0,71,72,3,4,2,0,72,73,5,8,0,0,73,120,1,0,0,0,74,75,5,16,0,0,75,76,
+		5,7,0,0,76,77,3,8,4,0,77,78,5,8,0,0,78,120,1,0,0,0,79,80,5,17,0,0,80,81,
+		5,7,0,0,81,82,3,8,4,0,82,83,5,8,0,0,83,120,1,0,0,0,84,85,5,18,0,0,85,86,
+		5,7,0,0,86,87,3,8,4,0,87,88,5,8,0,0,88,120,1,0,0,0,89,90,5,26,0,0,90,91,
+		5,7,0,0,91,92,3,4,2,0,92,93,5,8,0,0,93,120,1,0,0,0,94,95,5,27,0,0,95,96,
+		5,7,0,0,96,97,3,4,2,0,97,98,5,8,0,0,98,120,1,0,0,0,99,100,5,28,0,0,100,
+		101,5,7,0,0,101,102,3,4,2,0,102,103,5,8,0,0,103,120,1,0,0,0,104,105,5,
+		29,0,0,105,106,5,7,0,0,106,107,3,4,2,0,107,108,5,8,0,0,108,120,1,0,0,0,
+		109,110,5,30,0,0,110,111,5,7,0,0,111,112,3,4,2,0,112,113,5,8,0,0,113,120,
+		1,0,0,0,114,115,5,31,0,0,115,116,5,7,0,0,116,117,3,4,2,0,117,118,5,8,0,
+		0,118,120,1,0,0,0,119,50,1,0,0,0,119,55,1,0,0,0,119,60,1,0,0,0,119,65,
+		1,0,0,0,119,74,1,0,0,0,119,79,1,0,0,0,119,84,1,0,0,0,119,89,1,0,0,0,119,
+		94,1,0,0,0,119,99,1,0,0,0,119,104,1,0,0,0,119,109,1,0,0,0,119,114,1,0,
+		0,0,120,7,1,0,0,0,121,126,3,4,2,0,122,123,5,9,0,0,123,125,3,4,2,0,124,
+		122,1,0,0,0,125,128,1,0,0,0,126,124,1,0,0,0,126,127,1,0,0,0,127,9,1,0,
+		0,0,128,126,1,0,0,0,129,130,7,1,0,0,130,131,3,4,2,0,131,11,1,0,0,0,6,15,
+		31,45,47,119,126
 	};
 
 	public static readonly ATN _ATN =

@@ -7,6 +7,18 @@
         xmlns:ReoGrid="clr-namespace:unvell.ReoGrid" x:Class="ReoGridWPF.MainWindow"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+
+    <Window.Resources>
+        <ContextMenu x:Key="ContextMenu">
+            <MenuItem Name="Delete" Header="删除">
+            </MenuItem>
+            <Separator></Separator>
+            <MenuItem Name="Copy" Header="复制"/>
+            <Separator></Separator>
+            <MenuItem Name="Paste" Header="粘贴"/>
+        </ContextMenu>
+    </Window.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="20"/>
@@ -25,8 +37,10 @@
                     <MenuItem Header="LIN4" IsCheckable="True" />
                 </MenuItem>
             </MenuItem>
+
+            <MenuItem Header="TEXT" Click="MenuItem_Click"/>
         </Menu>
-        <ReoGrid:ReoGridControl Grid.Row="1"/>
+        <ReoGrid:ReoGridControl Grid.Row="1" x:Name="grid"/>
 
     </Grid>
     

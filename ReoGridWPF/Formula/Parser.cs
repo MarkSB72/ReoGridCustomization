@@ -46,7 +46,7 @@ namespace unvell.ReoGrid.Formula
 #if true
             EvalVisitor visitor = new EvalVisitor(workbook, cell.Worksheet);
             node = visitor.Evaluate(lexer.Input);
-            if(node.Type == STNodeType.STRING)
+            if(node.Type == STNodeType.STRING || node.Type == STNodeType.CONNECT)
             {
                 cell.DataFormat = DataFormat.CellDataFormatFlag.Text;
             }

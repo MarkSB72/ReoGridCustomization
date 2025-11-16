@@ -86,6 +86,20 @@ public interface IexcelVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitUnary_Op([NotNull] excelParser.Unary_OpContext context);
 	/// <summary>
+	/// Visit a parse tree produced by the <c>Connect</c>
+	/// labeled alternative in <see cref="excelParser.expression"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitConnect([NotNull] excelParser.ConnectContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>Range_Ref</c>
+	/// labeled alternative in <see cref="excelParser.expression"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitRange_Ref([NotNull] excelParser.Range_RefContext context);
+	/// <summary>
 	/// Visit a parse tree produced by the <c>Text</c>
 	/// labeled alternative in <see cref="excelParser.expression"/>.
 	/// </summary>
@@ -107,12 +121,68 @@ public interface IexcelVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitFunc_Call([NotNull] excelParser.Func_CallContext context);
 	/// <summary>
+	/// Visit a parse tree produced by the <c>ABS</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitABS([NotNull] excelParser.ABSContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>AVERAGE</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitAVERAGE([NotNull] excelParser.AVERAGEContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>COUNT</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitCOUNT([NotNull] excelParser.COUNTContext context);
+	/// <summary>
 	/// Visit a parse tree produced by the <c>IF</c>
 	/// labeled alternative in <see cref="excelParser.functionCall"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitIF([NotNull] excelParser.IFContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>MAX</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitMAX([NotNull] excelParser.MAXContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>MIN</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitMIN([NotNull] excelParser.MINContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>SUM</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitSUM([NotNull] excelParser.SUMContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>LOG</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitLOG([NotNull] excelParser.LOGContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>EXP</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitEXP([NotNull] excelParser.EXPContext context);
 	/// <summary>
 	/// Visit a parse tree produced by the <c>HEX2DEC</c>
 	/// labeled alternative in <see cref="excelParser.functionCall"/>.
@@ -127,6 +197,20 @@ public interface IexcelVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <param name="context">The parse tree.</param>
 	/// <return>The visitor result.</return>
 	Result VisitDEC2HEX([NotNull] excelParser.DEC2HEXContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>HEX2BIN</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitHEX2BIN([NotNull] excelParser.HEX2BINContext context);
+	/// <summary>
+	/// Visit a parse tree produced by the <c>DEC2BIN</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitDEC2BIN([NotNull] excelParser.DEC2BINContext context);
 	/// <summary>
 	/// Visit a parse tree produced by <see cref="excelParser.argumentList"/>.
 	/// </summary>

@@ -35,7 +35,7 @@ namespace unvell.ReoGrid.MyFormula
             return ret;
         }
 
-        STNode CreateNode(FormulaValue Value, STNodeType type, int start, int len, List<STNode> nodes)
+        public STNode CreateNode(FormulaValue Value, STNodeType type, int start, int len, List<STNode> nodes)
         {
             switch (type)
             {
@@ -50,7 +50,7 @@ namespace unvell.ReoGrid.MyFormula
                     return new STStringNode(Value, start, len);
 
                 case STNodeType.RANGE:
-                    return new STRangeNode(null, new RangePosition(Value.ToString()), start, len);
+                    return new STRangeNode(null, new RangePosition(((string)Value)), start, len);
 
                 case STNodeType.CELL:
                     return new STCellNode(null, new CellPosition(Value), type, start, len);
@@ -105,29 +105,52 @@ namespace unvell.ReoGrid.MyFormula
             return ret;
         }
 
+        /* Not implement all */
+        public override STNode VisitRange_Ref([NotNull] Range_RefContext context)
+        {
+            STNode ret = null;
+            String range = context.RANGE_REFERENCE().GetText();
+            ret = CreateNode(range, STNodeType.RANGE, context.Start.StartIndex, range.Length, null);
+            return ret;
+        }
+
+
+        #region Expression
+
+        public override STNode VisitConnect([NotNull] ConnectContext context)
+        {
+            STNode ret = null;
+            STNode left = (STNode)Visit(context.expression(0));
+            STNode right = (STNode)Visit(context.expression(1));
+
+            List<STNode> children = new List<STNode>();
+            children.Add(left);
+            children.Add(right);
+
+            ret = CreateNode("&", STNodeType.CONNECT, context.Start.StartIndex, "&".Length, children);
+            return ret;
+        }
+
         public override STNode VisitMulDiv([NotNull] excelParser.MulDivContext context)
         {
             // context 包含了当前节点的信息
             // context.expr(0) 和 context.expr(1) 分别表示加减法的两个操作数
             // 访问子节点，获取操作数的值
-            STNode ret;
-            STNumberNode left = (STNumberNode)Visit(context.expression(0));
-            STNumberNode right = (STNumberNode)Visit(context.expression(1));
+            STNode ret = null;
+            STNode left = (STNode)Visit(context.expression(0));
+            STNode right = (STNode)Visit(context.expression(1));
+
+            List<STNode> children = new List<STNode>();
+            children.Add(left);
+            children.Add(right);
 
             if (context.op.Text == "*")
             {
-                String  value = (left.Value * right.Value).ToString();
-                ret = CreateNode(value, STNodeType.NUMBER, 0, value.Length, null);
+                ret = CreateNode(null, STNodeType.MUL, context.Start.StartIndex, "*".Length, children);
             }
             else if (context.op.Text == "/")
             {
-                String value = (left.Value / right.Value).ToString();
-                ret = CreateNode(value, STNodeType.NUMBER, 0, value.Length, null);
-            }
-            else
-            {
-                ret = null;
-                Console.WriteLine("Unsupport operation for Mul and Div");
+                ret = CreateNode(null, STNodeType.DIV, context.Start.StartIndex, "/".Length, children);
             }
 
             return ret;
@@ -138,25 +161,22 @@ namespace unvell.ReoGrid.MyFormula
             // context 包含了当前节点的信息
             // context.expr(0) 和 context.expr(1) 分别表示加减法的两个操作数
             // 访问子节点，获取操作数的值
-            STNode ret;
-            STNumberNode left = (STNumberNode)Visit(context.expression(0));
-            STNumberNode right = (STNumberNode)Visit(context.expression(1));
+            STNode ret = null;
+            STNode left = (STNode)Visit(context.expression(0));
+            STNode right = (STNode)Visit(context.expression(1));
 
+            List<STNode> children = new List<STNode>();
+            children.Add(left);
+            children.Add(right);
             if (context.op.Text == "+")
             {
-                String value = (left.Value + right.Value).ToString();
-                ret = CreateNode(value, STNodeType.NUMBER, 0, value.Length, null);
+                ret = CreateNode(null, STNodeType.ADD, context.Start.StartIndex, "+".Length, children);
             }
             else if (context.op.Text == "-")
             {
-                String value = (left.Value - right.Value).ToString();
-                ret = CreateNode(value, STNodeType.NUMBER, 0, value.Length, null);
+                ret = CreateNode(null, STNodeType.SUB, context.Start.StartIndex, "-".Length, children);
             }
-            else
-            {
-                ret = null;
-                Console.WriteLine("Unsupport operation for Add and Sub");
-            }
+
 
             return ret;
         }
@@ -169,15 +189,12 @@ namespace unvell.ReoGrid.MyFormula
         public override STNode VisitUnaryOp([NotNull] excelParser.UnaryOpContext context)
         {
             STNode ret;
-            STNumberNode left = (STNumberNode)Visit(context.expression());
-            if(context.op.Text == "+")
+            STNode left = (STNode)Visit(context.expression());
+            List<STNode> children = new List<STNode>();
+            children.Add(left);
+            if (context.op.Text == "-")
             {
-                ret = left;
-            }
-            else if(context.op.Text == "-")
-            {
-                String value = (-left.Value).ToString();
-                ret = left;
+                ret = CreateNode(null, STNodeType.UNARY_MINUS, context.Start.StartIndex, "+".Length, children);
             }
             else
             {
@@ -187,41 +204,6 @@ namespace unvell.ReoGrid.MyFormula
             return ret;
         }
 
-        public override STNode VisitHEX2DEC([NotNull] HEX2DECContext context)
-        {
-            STNode ret = null;
-
-            STNode val = Visit(context.expression());
-            if(val.Type != STNodeType.CELL && val.Type != STNodeType.STRING)
-            {
-                Console.WriteLine("HEX2DEC: Not a valid input.");
-            }
-            else
-            {
-                List<STNode> children = new List<STNode>();
-                children.Add(val);
-                ret = CreateNode("HEX2DEC", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "HEX2DEC".Length, children);
-            }
-            return ret;
-        }
-
-        public override STNode VisitDEC2HEX([NotNull] DEC2HEXContext context)
-        {
-            STNode ret = null;
-
-            STNode val = Visit(context.expression());
-            if (val.Type != STNodeType.CELL && val.Type != STNodeType.STRING)
-            {
-                Console.WriteLine("DEC2HEX: Not a valid input.");
-            }
-            else
-            {
-                List<STNode> children = new List<STNode>();
-                children.Add(val);
-                ret = CreateNode("DEC2HEX", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "DEC2HEX".Length + 1, children);
-            }
-            return ret;
-        }
 
         public override STNode VisitEqual([NotNull] EqualContext context)
         {
@@ -236,7 +218,38 @@ namespace unvell.ReoGrid.MyFormula
 
             return ret;
         }
+        #endregion
 
+
+
+        #region Function
+        /* Function Node Create */
+
+        public override STNode VisitHEX2DEC([NotNull] HEX2DECContext context)
+        {
+            STNode ret = null;
+
+            STNode val = Visit(context.expression());
+
+            List<STNode> children = new List<STNode>();
+            children.Add(val);
+            ret = CreateNode("HEX2DEC", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "HEX2DEC".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitDEC2HEX([NotNull] DEC2HEXContext context)
+        {
+            STNode ret = null;
+
+            STNode val = Visit(context.expression());
+
+            List<STNode> children = new List<STNode>();
+            children.Add(val);
+            ret = CreateNode("DEC2HEX", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "DEC2HEX".Length, children);
+            return ret;
+        }
+
+ 
         public override STNode VisitIF([NotNull] IFContext context)
         {
             STNode ret = null;
@@ -251,6 +264,90 @@ namespace unvell.ReoGrid.MyFormula
             return ret;
         }
 
+        public override STNode VisitSUM([NotNull] SUMContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.argumentList());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("SUM", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "SUM".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitABS([NotNull] ABSContext context)
+        {
+            STNode ret = null;
+
+            STNode expr = Visit(context.expression());
+
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("ABS", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "ABS".Length, children);
+
+            return ret;
+        }
+
+        public override STNode VisitMAX([NotNull] MAXContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.argumentList());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("MAX", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "MAX".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitMIN([NotNull] MINContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.argumentList());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("MIN", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "MIN".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitAVERAGE([NotNull] AVERAGEContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.argumentList());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("AVERAGE", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "AVERAGE".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitCOUNT([NotNull] COUNTContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.argumentList());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("COUNT", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "COUNT".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitLOG([NotNull] LOGContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.expression());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("LOG", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "LOG".Length, children);
+            return ret;
+        }
+
+        public override STNode VisitEXP([NotNull] EXPContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.expression());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("EXP", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "EXP".Length, children);
+            return ret;
+        }
+
+        #endregion
     }
 
 
