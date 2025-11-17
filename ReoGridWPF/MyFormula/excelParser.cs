@@ -40,8 +40,8 @@ public partial class excelParser : Parser {
 		TRUE=10, FALSE=11, ABS=12, AVERAGE=13, COUNT=14, IF=15, MAX=16, MIN=17, 
 		SUM=18, VLOOKUP=19, INDEX=20, MATCH=21, CONCATENATE=22, TEXT=23, TODAY=24, 
 		NOW=25, LOG=26, EXP=27, HEX2DEC=28, DEC2HEX=29, HEX2BIN=30, DEC2BIN=31, 
-		STRING=32, NUMBER=33, RANGE_REFERENCE=34, CELL_REFERENCE=35, NEWLINE=36, 
-		WS=37;
+		ROUND=32, STRING=33, NUMBER=34, RANGE_REFERENCE=35, CELL_REFERENCE=36, 
+		NEWLINE=37, WS=38;
 	public const int
 		RULE_prog = 0, RULE_formula = 1, RULE_expression = 2, RULE_functionCall = 3, 
 		RULE_argumentList = 4, RULE_unaryOp = 5;
@@ -54,13 +54,13 @@ public partial class excelParser : Parser {
 		"'TRUE'", "'FALSE'", "'ABS'", "'AVERAGE'", "'COUNT'", "'IF'", "'MAX'", 
 		"'MIN'", "'SUM'", "'VLOOKUP'", "'INDEX'", "'MATCH'", "'CONCATENATE'", 
 		"'TEXT'", "'TODAY'", "'NOW'", "'LOG'", "'EXP'", "'HEX2DEC'", "'DEC2HEX'", 
-		"'HEX2BIN'", "'DEC2BIN'"
+		"'HEX2BIN'", "'DEC2BIN'", "'ROUND'"
 	};
 	private static readonly string[] _SymbolicNames = {
 		null, null, null, null, null, null, null, null, null, null, "TRUE", "FALSE", 
 		"ABS", "AVERAGE", "COUNT", "IF", "MAX", "MIN", "SUM", "VLOOKUP", "INDEX", 
 		"MATCH", "CONCATENATE", "TEXT", "TODAY", "NOW", "LOG", "EXP", "HEX2DEC", 
-		"DEC2HEX", "HEX2BIN", "DEC2BIN", "STRING", "NUMBER", "RANGE_REFERENCE", 
+		"DEC2HEX", "HEX2BIN", "DEC2BIN", "ROUND", "STRING", "NUMBER", "RANGE_REFERENCE", 
 		"CELL_REFERENCE", "NEWLINE", "WS"
 	};
 	public static readonly IVocabulary DefaultVocabulary = new Vocabulary(_LiteralNames, _SymbolicNames);
@@ -136,7 +136,7 @@ public partial class excelParser : Parser {
 				State = 15;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
-			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 68652888216L) != 0) );
+			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 137372364952L) != 0) );
 			}
 		}
 		catch (RecognitionException re) {
@@ -423,6 +423,7 @@ public partial class excelParser : Parser {
 			case DEC2HEX:
 			case HEX2BIN:
 			case DEC2BIN:
+			case ROUND:
 				{
 				_localctx = new Func_CallContext(_localctx);
 				Context = _localctx;
@@ -612,6 +613,20 @@ public partial class excelParser : Parser {
 			else return visitor.VisitChildren(this);
 		}
 	}
+	public partial class ROUNDContext : FunctionCallContext {
+		public IToken op;
+		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
+			return GetRuleContext<ArgumentListContext>(0);
+		}
+		[System.Diagnostics.DebuggerNonUserCode] public ITerminalNode ROUND() { return GetToken(excelParser.ROUND, 0); }
+		public ROUNDContext(FunctionCallContext context) { CopyFrom(context); }
+		[System.Diagnostics.DebuggerNonUserCode]
+		public override TResult Accept<TResult>(IParseTreeVisitor<TResult> visitor) {
+			IexcelVisitor<TResult> typedVisitor = visitor as IexcelVisitor<TResult>;
+			if (typedVisitor != null) return typedVisitor.VisitROUND(this);
+			else return visitor.VisitChildren(this);
+		}
+	}
 	public partial class SUMContext : FunctionCallContext {
 		public IToken op;
 		[System.Diagnostics.DebuggerNonUserCode] public ArgumentListContext argumentList() {
@@ -747,7 +762,7 @@ public partial class excelParser : Parser {
 		FunctionCallContext _localctx = new FunctionCallContext(Context, State);
 		EnterRule(_localctx, 6, RULE_functionCall);
 		try {
-			State = 119;
+			State = 124;
 			ErrorHandler.Sync(this);
 			switch (TokenStream.LA(1)) {
 			case ABS:
@@ -856,26 +871,26 @@ public partial class excelParser : Parser {
 				Match(T__7);
 				}
 				break;
-			case LOG:
-				_localctx = new LOGContext(_localctx);
+			case ROUND:
+				_localctx = new ROUNDContext(_localctx);
 				EnterOuterAlt(_localctx, 8);
 				{
 				State = 89;
-				((LOGContext)_localctx).op = Match(LOG);
+				((ROUNDContext)_localctx).op = Match(ROUND);
 				State = 90;
 				Match(T__6);
 				State = 91;
-				expression(0);
+				argumentList();
 				State = 92;
 				Match(T__7);
 				}
 				break;
-			case EXP:
-				_localctx = new EXPContext(_localctx);
+			case LOG:
+				_localctx = new LOGContext(_localctx);
 				EnterOuterAlt(_localctx, 9);
 				{
 				State = 94;
-				((EXPContext)_localctx).op = Match(EXP);
+				((LOGContext)_localctx).op = Match(LOG);
 				State = 95;
 				Match(T__6);
 				State = 96;
@@ -884,12 +899,12 @@ public partial class excelParser : Parser {
 				Match(T__7);
 				}
 				break;
-			case HEX2DEC:
-				_localctx = new HEX2DECContext(_localctx);
+			case EXP:
+				_localctx = new EXPContext(_localctx);
 				EnterOuterAlt(_localctx, 10);
 				{
 				State = 99;
-				((HEX2DECContext)_localctx).op = Match(HEX2DEC);
+				((EXPContext)_localctx).op = Match(EXP);
 				State = 100;
 				Match(T__6);
 				State = 101;
@@ -898,12 +913,12 @@ public partial class excelParser : Parser {
 				Match(T__7);
 				}
 				break;
-			case DEC2HEX:
-				_localctx = new DEC2HEXContext(_localctx);
+			case HEX2DEC:
+				_localctx = new HEX2DECContext(_localctx);
 				EnterOuterAlt(_localctx, 11);
 				{
 				State = 104;
-				((DEC2HEXContext)_localctx).op = Match(DEC2HEX);
+				((HEX2DECContext)_localctx).op = Match(HEX2DEC);
 				State = 105;
 				Match(T__6);
 				State = 106;
@@ -912,12 +927,12 @@ public partial class excelParser : Parser {
 				Match(T__7);
 				}
 				break;
-			case HEX2BIN:
-				_localctx = new HEX2BINContext(_localctx);
+			case DEC2HEX:
+				_localctx = new DEC2HEXContext(_localctx);
 				EnterOuterAlt(_localctx, 12);
 				{
 				State = 109;
-				((HEX2BINContext)_localctx).op = Match(HEX2BIN);
+				((DEC2HEXContext)_localctx).op = Match(DEC2HEX);
 				State = 110;
 				Match(T__6);
 				State = 111;
@@ -926,17 +941,31 @@ public partial class excelParser : Parser {
 				Match(T__7);
 				}
 				break;
-			case DEC2BIN:
-				_localctx = new DEC2BINContext(_localctx);
+			case HEX2BIN:
+				_localctx = new HEX2BINContext(_localctx);
 				EnterOuterAlt(_localctx, 13);
 				{
 				State = 114;
-				((DEC2BINContext)_localctx).op = Match(DEC2BIN);
+				((HEX2BINContext)_localctx).op = Match(HEX2BIN);
 				State = 115;
 				Match(T__6);
 				State = 116;
 				expression(0);
 				State = 117;
+				Match(T__7);
+				}
+				break;
+			case DEC2BIN:
+				_localctx = new DEC2BINContext(_localctx);
+				EnterOuterAlt(_localctx, 14);
+				{
+				State = 119;
+				((DEC2BINContext)_localctx).op = Match(DEC2BIN);
+				State = 120;
+				Match(T__6);
+				State = 121;
+				expression(0);
+				State = 122;
 				Match(T__7);
 				}
 				break;
@@ -983,21 +1012,21 @@ public partial class excelParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 121;
-			expression(0);
 			State = 126;
+			expression(0);
+			State = 131;
 			ErrorHandler.Sync(this);
 			_la = TokenStream.LA(1);
 			while (_la==T__8) {
 				{
 				{
-				State = 122;
+				State = 127;
 				Match(T__8);
-				State = 123;
+				State = 128;
 				expression(0);
 				}
 				}
-				State = 128;
+				State = 133;
 				ErrorHandler.Sync(this);
 				_la = TokenStream.LA(1);
 			}
@@ -1040,7 +1069,7 @@ public partial class excelParser : Parser {
 		try {
 			EnterOuterAlt(_localctx, 1);
 			{
-			State = 129;
+			State = 134;
 			_localctx.op = TokenStream.LT(1);
 			_la = TokenStream.LA(1);
 			if ( !(_la==T__2 || _la==T__3) ) {
@@ -1050,7 +1079,7 @@ public partial class excelParser : Parser {
 				ErrorHandler.ReportMatch(this);
 			    Consume();
 			}
-			State = 130;
+			State = 135;
 			expression(0);
 			}
 		}
@@ -1082,47 +1111,48 @@ public partial class excelParser : Parser {
 	}
 
 	private static int[] _serializedATN = {
-		4,1,37,133,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,4,0,14,
+		4,1,38,138,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,1,0,4,0,14,
 		8,0,11,0,12,0,15,1,1,1,1,1,1,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,
 		2,3,2,32,8,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,1,2,5,2,46,8,
 		2,10,2,12,2,49,9,2,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,
 		1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,
 		3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,
 		1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,
-		3,1,3,1,3,1,3,3,3,120,8,3,1,4,1,4,1,4,5,4,125,8,4,10,4,12,4,128,9,4,1,
-		5,1,5,1,5,1,5,0,1,4,6,0,2,4,6,8,10,0,2,1,0,1,2,1,0,3,4,150,0,13,1,0,0,
-		0,2,17,1,0,0,0,4,31,1,0,0,0,6,119,1,0,0,0,8,121,1,0,0,0,10,129,1,0,0,0,
-		12,14,3,2,1,0,13,12,1,0,0,0,14,15,1,0,0,0,15,13,1,0,0,0,15,16,1,0,0,0,
-		16,1,1,0,0,0,17,18,3,4,2,0,18,19,5,36,0,0,19,3,1,0,0,0,20,21,6,2,-1,0,
-		21,32,3,10,5,0,22,32,5,33,0,0,23,32,5,32,0,0,24,32,5,35,0,0,25,32,5,34,
-		0,0,26,32,3,6,3,0,27,28,5,7,0,0,28,29,3,4,2,0,29,30,5,8,0,0,30,32,1,0,
-		0,0,31,20,1,0,0,0,31,22,1,0,0,0,31,23,1,0,0,0,31,24,1,0,0,0,31,25,1,0,
-		0,0,31,26,1,0,0,0,31,27,1,0,0,0,32,47,1,0,0,0,33,34,10,10,0,0,34,35,7,
-		0,0,0,35,46,3,4,2,11,36,37,10,9,0,0,37,38,7,1,0,0,38,46,3,4,2,10,39,40,
-		10,8,0,0,40,41,5,5,0,0,41,46,3,4,2,9,42,43,10,7,0,0,43,44,5,6,0,0,44,46,
-		3,4,2,8,45,33,1,0,0,0,45,36,1,0,0,0,45,39,1,0,0,0,45,42,1,0,0,0,46,49,
-		1,0,0,0,47,45,1,0,0,0,47,48,1,0,0,0,48,5,1,0,0,0,49,47,1,0,0,0,50,51,5,
-		12,0,0,51,52,5,7,0,0,52,53,3,4,2,0,53,54,5,8,0,0,54,120,1,0,0,0,55,56,
-		5,13,0,0,56,57,5,7,0,0,57,58,3,8,4,0,58,59,5,8,0,0,59,120,1,0,0,0,60,61,
-		5,14,0,0,61,62,5,7,0,0,62,63,3,8,4,0,63,64,5,8,0,0,64,120,1,0,0,0,65,66,
-		5,15,0,0,66,67,5,7,0,0,67,68,3,4,2,0,68,69,5,9,0,0,69,70,3,4,2,0,70,71,
-		5,9,0,0,71,72,3,4,2,0,72,73,5,8,0,0,73,120,1,0,0,0,74,75,5,16,0,0,75,76,
-		5,7,0,0,76,77,3,8,4,0,77,78,5,8,0,0,78,120,1,0,0,0,79,80,5,17,0,0,80,81,
-		5,7,0,0,81,82,3,8,4,0,82,83,5,8,0,0,83,120,1,0,0,0,84,85,5,18,0,0,85,86,
-		5,7,0,0,86,87,3,8,4,0,87,88,5,8,0,0,88,120,1,0,0,0,89,90,5,26,0,0,90,91,
-		5,7,0,0,91,92,3,4,2,0,92,93,5,8,0,0,93,120,1,0,0,0,94,95,5,27,0,0,95,96,
-		5,7,0,0,96,97,3,4,2,0,97,98,5,8,0,0,98,120,1,0,0,0,99,100,5,28,0,0,100,
-		101,5,7,0,0,101,102,3,4,2,0,102,103,5,8,0,0,103,120,1,0,0,0,104,105,5,
-		29,0,0,105,106,5,7,0,0,106,107,3,4,2,0,107,108,5,8,0,0,108,120,1,0,0,0,
-		109,110,5,30,0,0,110,111,5,7,0,0,111,112,3,4,2,0,112,113,5,8,0,0,113,120,
-		1,0,0,0,114,115,5,31,0,0,115,116,5,7,0,0,116,117,3,4,2,0,117,118,5,8,0,
-		0,118,120,1,0,0,0,119,50,1,0,0,0,119,55,1,0,0,0,119,60,1,0,0,0,119,65,
-		1,0,0,0,119,74,1,0,0,0,119,79,1,0,0,0,119,84,1,0,0,0,119,89,1,0,0,0,119,
-		94,1,0,0,0,119,99,1,0,0,0,119,104,1,0,0,0,119,109,1,0,0,0,119,114,1,0,
-		0,0,120,7,1,0,0,0,121,126,3,4,2,0,122,123,5,9,0,0,123,125,3,4,2,0,124,
-		122,1,0,0,0,125,128,1,0,0,0,126,124,1,0,0,0,126,127,1,0,0,0,127,9,1,0,
-		0,0,128,126,1,0,0,0,129,130,7,1,0,0,130,131,3,4,2,0,131,11,1,0,0,0,6,15,
-		31,45,47,119,126
+		3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,3,3,125,8,3,1,4,1,4,1,4,5,4,130,8,4,
+		10,4,12,4,133,9,4,1,5,1,5,1,5,1,5,0,1,4,6,0,2,4,6,8,10,0,2,1,0,1,2,1,0,
+		3,4,156,0,13,1,0,0,0,2,17,1,0,0,0,4,31,1,0,0,0,6,124,1,0,0,0,8,126,1,0,
+		0,0,10,134,1,0,0,0,12,14,3,2,1,0,13,12,1,0,0,0,14,15,1,0,0,0,15,13,1,0,
+		0,0,15,16,1,0,0,0,16,1,1,0,0,0,17,18,3,4,2,0,18,19,5,37,0,0,19,3,1,0,0,
+		0,20,21,6,2,-1,0,21,32,3,10,5,0,22,32,5,34,0,0,23,32,5,33,0,0,24,32,5,
+		36,0,0,25,32,5,35,0,0,26,32,3,6,3,0,27,28,5,7,0,0,28,29,3,4,2,0,29,30,
+		5,8,0,0,30,32,1,0,0,0,31,20,1,0,0,0,31,22,1,0,0,0,31,23,1,0,0,0,31,24,
+		1,0,0,0,31,25,1,0,0,0,31,26,1,0,0,0,31,27,1,0,0,0,32,47,1,0,0,0,33,34,
+		10,10,0,0,34,35,7,0,0,0,35,46,3,4,2,11,36,37,10,9,0,0,37,38,7,1,0,0,38,
+		46,3,4,2,10,39,40,10,8,0,0,40,41,5,5,0,0,41,46,3,4,2,9,42,43,10,7,0,0,
+		43,44,5,6,0,0,44,46,3,4,2,8,45,33,1,0,0,0,45,36,1,0,0,0,45,39,1,0,0,0,
+		45,42,1,0,0,0,46,49,1,0,0,0,47,45,1,0,0,0,47,48,1,0,0,0,48,5,1,0,0,0,49,
+		47,1,0,0,0,50,51,5,12,0,0,51,52,5,7,0,0,52,53,3,4,2,0,53,54,5,8,0,0,54,
+		125,1,0,0,0,55,56,5,13,0,0,56,57,5,7,0,0,57,58,3,8,4,0,58,59,5,8,0,0,59,
+		125,1,0,0,0,60,61,5,14,0,0,61,62,5,7,0,0,62,63,3,8,4,0,63,64,5,8,0,0,64,
+		125,1,0,0,0,65,66,5,15,0,0,66,67,5,7,0,0,67,68,3,4,2,0,68,69,5,9,0,0,69,
+		70,3,4,2,0,70,71,5,9,0,0,71,72,3,4,2,0,72,73,5,8,0,0,73,125,1,0,0,0,74,
+		75,5,16,0,0,75,76,5,7,0,0,76,77,3,8,4,0,77,78,5,8,0,0,78,125,1,0,0,0,79,
+		80,5,17,0,0,80,81,5,7,0,0,81,82,3,8,4,0,82,83,5,8,0,0,83,125,1,0,0,0,84,
+		85,5,18,0,0,85,86,5,7,0,0,86,87,3,8,4,0,87,88,5,8,0,0,88,125,1,0,0,0,89,
+		90,5,32,0,0,90,91,5,7,0,0,91,92,3,8,4,0,92,93,5,8,0,0,93,125,1,0,0,0,94,
+		95,5,26,0,0,95,96,5,7,0,0,96,97,3,4,2,0,97,98,5,8,0,0,98,125,1,0,0,0,99,
+		100,5,27,0,0,100,101,5,7,0,0,101,102,3,4,2,0,102,103,5,8,0,0,103,125,1,
+		0,0,0,104,105,5,28,0,0,105,106,5,7,0,0,106,107,3,4,2,0,107,108,5,8,0,0,
+		108,125,1,0,0,0,109,110,5,29,0,0,110,111,5,7,0,0,111,112,3,4,2,0,112,113,
+		5,8,0,0,113,125,1,0,0,0,114,115,5,30,0,0,115,116,5,7,0,0,116,117,3,4,2,
+		0,117,118,5,8,0,0,118,125,1,0,0,0,119,120,5,31,0,0,120,121,5,7,0,0,121,
+		122,3,4,2,0,122,123,5,8,0,0,123,125,1,0,0,0,124,50,1,0,0,0,124,55,1,0,
+		0,0,124,60,1,0,0,0,124,65,1,0,0,0,124,74,1,0,0,0,124,79,1,0,0,0,124,84,
+		1,0,0,0,124,89,1,0,0,0,124,94,1,0,0,0,124,99,1,0,0,0,124,104,1,0,0,0,124,
+		109,1,0,0,0,124,114,1,0,0,0,124,119,1,0,0,0,125,7,1,0,0,0,126,131,3,4,
+		2,0,127,128,5,9,0,0,128,130,3,4,2,0,129,127,1,0,0,0,130,133,1,0,0,0,131,
+		129,1,0,0,0,131,132,1,0,0,0,132,9,1,0,0,0,133,131,1,0,0,0,134,135,7,1,
+		0,0,135,136,3,4,2,0,136,11,1,0,0,0,6,15,31,45,47,124,131
 	};
 
 	public static readonly ATN _ATN =

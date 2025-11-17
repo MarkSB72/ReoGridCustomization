@@ -347,6 +347,16 @@ namespace unvell.ReoGrid.MyFormula
             return ret;
         }
 
+        public override STNode VisitROUND([NotNull] ROUNDContext context)
+        {
+            STNode ret = null;
+            STNode expr = Visit(context.argumentList());
+            List<STNode> children = new List<STNode>();
+            children.Add(expr);
+            ret = CreateNode("ROUND", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "ROUND".Length, children);
+            return ret;
+        }
+
         #endregion
     }
 

@@ -170,6 +170,13 @@ public interface IexcelVisitor<Result> : IParseTreeVisitor<Result> {
 	/// <return>The visitor result.</return>
 	Result VisitSUM([NotNull] excelParser.SUMContext context);
 	/// <summary>
+	/// Visit a parse tree produced by the <c>ROUND</c>
+	/// labeled alternative in <see cref="excelParser.functionCall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	/// <return>The visitor result.</return>
+	Result VisitROUND([NotNull] excelParser.ROUNDContext context);
+	/// <summary>
 	/// Visit a parse tree produced by the <c>LOG</c>
 	/// labeled alternative in <see cref="excelParser.functionCall"/>.
 	/// </summary>
