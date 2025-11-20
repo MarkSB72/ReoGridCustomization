@@ -1,5 +1,6 @@
 ﻿using Antlr4.Runtime;
 using Antlr4.Runtime.Misc;
+using Antlr4.Runtime.Tree;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -114,6 +115,27 @@ namespace unvell.ReoGrid.MyFormula
             return ret;
         }
 
+        public override STNode VisitChildren(IRuleNode node)
+        {
+            STNode ret = null;
+            List<STNode> children = new List<STNode>();
+            for (int i = 0; i < node.ChildCount; i ++)
+            {
+                STNode t = Visit(node.GetChild(i));
+                children.Add(t);
+            }
+            ret = CreateNode(null, STNodeType.SUB_EXPR, 0, 0, children);
+            return ret;
+            
+        }
+
+        public override STNode VisitArgumentList([NotNull] ArgumentListContext context)
+        {
+            STNode ret = null;
+            ret = VisitChildren(context);
+            //ret = base.VisitArgumentList(context);
+            return ret;
+        }
 
         #region Expression
 
@@ -269,7 +291,15 @@ namespace unvell.ReoGrid.MyFormula
             STNode ret = null;
             STNode expr = Visit(context.argumentList());
             List<STNode> children = new List<STNode>();
-            children.Add(expr);
+            foreach (STNode t in expr.Children)
+            {
+                if (t != null)
+                {
+                    children.Add(t);
+                }
+
+            }
+
             ret = CreateNode("SUM", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "SUM".Length, children);
             return ret;
         }
@@ -292,7 +322,15 @@ namespace unvell.ReoGrid.MyFormula
             STNode ret = null;
             STNode expr = Visit(context.argumentList());
             List<STNode> children = new List<STNode>();
-            children.Add(expr);
+            foreach (STNode t in expr.Children)
+            {
+                if (t != null)
+                {
+                    children.Add(t);
+                }
+
+            }
+
             ret = CreateNode("MAX", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "MAX".Length, children);
             return ret;
         }
@@ -302,7 +340,15 @@ namespace unvell.ReoGrid.MyFormula
             STNode ret = null;
             STNode expr = Visit(context.argumentList());
             List<STNode> children = new List<STNode>();
-            children.Add(expr);
+            foreach (STNode t in expr.Children)
+            {
+                if (t != null)
+                {
+                    children.Add(t);
+                }
+
+            }
+
             ret = CreateNode("MIN", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "MIN".Length, children);
             return ret;
         }
@@ -312,7 +358,15 @@ namespace unvell.ReoGrid.MyFormula
             STNode ret = null;
             STNode expr = Visit(context.argumentList());
             List<STNode> children = new List<STNode>();
-            children.Add(expr);
+            foreach (STNode t in expr.Children)
+            {
+                if (t != null)
+                {
+                    children.Add(t);
+                }
+
+            }
+
             ret = CreateNode("AVERAGE", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "AVERAGE".Length, children);
             return ret;
         }
@@ -322,7 +376,15 @@ namespace unvell.ReoGrid.MyFormula
             STNode ret = null;
             STNode expr = Visit(context.argumentList());
             List<STNode> children = new List<STNode>();
-            children.Add(expr);
+            foreach (STNode t in expr.Children)
+            {
+                if (t != null)
+                {
+                    children.Add(t);
+                }
+
+            }
+
             ret = CreateNode("COUNT", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "COUNT".Length, children);
             return ret;
         }
@@ -351,8 +413,16 @@ namespace unvell.ReoGrid.MyFormula
         {
             STNode ret = null;
             STNode expr = Visit(context.argumentList());
-            List<STNode> children = new List<STNode>();
-            children.Add(expr);
+            List<STNode> children = new List<STNode>(); 
+            foreach(STNode t in expr.Children)
+            {
+                if(t != null)
+                {
+                    children.Add(t);
+                }
+                
+            }
+            
             ret = CreateNode("ROUND", STNodeType.FUNCTION_CALL, context.Start.StartIndex, "ROUND".Length, children);
             return ret;
         }

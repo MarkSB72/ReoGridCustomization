@@ -20,6 +20,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 
@@ -458,7 +459,10 @@ namespace unvell.ReoGrid.Formula
 		internal static FormulaValue CallFunction(Cell cell, STNode node)
 		{
 			var funNode = (STFunctionNode)node;
-			if (funNode == null || string.IsNullOrEmpty(funNode.Name)) return FormulaValue.Nil;
+            if (funNode == null || string.IsNullOrEmpty(funNode.Name))
+            {
+                return FormulaValue.Nil;
+            }
 
 			FormulaValue[] args;
 			double val;

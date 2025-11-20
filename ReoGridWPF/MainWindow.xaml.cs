@@ -25,14 +25,14 @@ namespace ReoGridWPF
         {
             InitializeComponent();
             Worksheet wks = grid.CurrentWorksheet;
-            for(int i = 0; i < 10; i ++)
+            wks["A1"] = $"PI";
+            wks["B1"] = $"{Math.PI}";
+
+            for(int i = 1; i < 10; i ++)
             {
                 wks[$"A{i + 1}"] = i + 1;
-                wks[$"B{i + 1}"] = $"=HEX2DEC(A{i + 1})";
-                wks[$"C{i + 1}"] = $"=DEC2HEX(A{i + 1})";
+                wks[$"B{i + 1}"] = $"= \"PI = %&&&\" & ROUND(A{i + 1} * $B$1, 2)";
             }
-
-            wks[$"D1"] = "=A1 & \" \" & B1";
         }
 
         private void MenuItem_Click(object sender, RoutedEventArgs e)
